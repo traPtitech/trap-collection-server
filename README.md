@@ -29,6 +29,22 @@ task
 
 `src/service/mock` ディレクトリなどにファイルが生成されていればよいです。
 
+## プロジェクト用スキルのインストール（任意）
+
+このプロジェクトのエージェント用スキルは [`skills/`](skills/) にあります。Codex や Claude Code で使う場合は、リポジトリのルートで対応するコマンドを実行してください。`skills-lock.json` に記録されたスキルを、内容のハッシュを検証してインストールします。[Skills CLI の復元手順](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#restore-skills-from-the-project-lock-file)
+
+```bash
+# Codex
+skills install --frozen-lockfile -a codex
+
+# Claude Code
+skills install --frozen-lockfile -a claude-code
+```
+
+`skills` コマンドが未導入の場合は、`npx skills install ...` で実行できます。
+
+スキルを追加・更新するときは、`skills/` 以下の原本を編集し、`skills add ./skills --skill "<スキル名>" -a codex`（Claude Code の場合は `-a claude-code`）でロックファイルを更新します。原本とロックファイルは同じコミットに含めてください。
+
 ## 開発環境の起動
 
 まず、[traQ BOT Console](https://bot-console.trap.jp/docs/client/create)に従い、
