@@ -3593,7 +3593,7 @@
         {
           "name": "fk_v2_latest_game_version_times_game",
           "type": "FOREIGN KEY",
-          "def": "FOREIGN KEY (game_id) REFERENCES games (id)",
+          "def": "FOREIGN KEY (game_id) REFERENCES games (id) ON UPDATE CASCADE ON DELETE CASCADE",
           "table": "v2_latest_game_version_times",
           "referenced_table": "games",
           "columns": [
