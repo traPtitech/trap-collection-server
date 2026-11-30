@@ -30,7 +30,7 @@ CREATE TABLE `v2_latest_game_version_times` (
 
 | Name | Type | Definition |
 | ---- | ---- | ---------- |
-| fk_v2_latest_game_version_times_game | FOREIGN KEY | FOREIGN KEY (game_id) REFERENCES games (id) |
+| fk_v2_latest_game_version_times_game | FOREIGN KEY | FOREIGN KEY (game_id) REFERENCES games (id) ON UPDATE CASCADE ON DELETE CASCADE |
 | PRIMARY | PRIMARY KEY | PRIMARY KEY (game_id) |
 
 ## Indexes
