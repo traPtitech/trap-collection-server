@@ -44,5 +44,5 @@ description: traP Collection Server の Go ユニットテストを追加・修�
 
 ## 実行とレビュー
 
-- 変更箇所は `go test ./src/handler/v2 -run '^Test対象名$'` のように対象パッケージ・関数を絞って確認できる。全体は `task test` を使う。repository のパッケージは絞って実行する場合も `TestMain` が動くため Docker が必要。
+- 変更箇所は `go test ./src/handler/v2 -run '^Test対象名$'` のように対象パッケージ・関数を絞って確認できる。全体は `task test` を使う。repository や storage/s3 のパッケージは絞って実行する場合も `TestMain` が動くため Docker が必要。
 - レビューでは、まず契約に対するケースの不足、assertion の抜け、独立して実行できるかを確認する。指摘には該当するケース、見逃す挙動や不安定になる条件、修正案を添える。
