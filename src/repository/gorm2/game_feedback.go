@@ -58,27 +58,37 @@ func (g *GameFeedback) CreateGameFeedback(ctx context.Context, feedback *domain.
 	feedbackTable := schema.GameFeedbackTable{
 		ID:            uuid.UUID(feedback.GetID()),
 		GameVersionID: uuid.UUID(feedback.GetGameVersionID()),
-		Comment: sql.NullString{
-			String: string(*feedback.GetComment()),
-			Valid:  true,
-		},
-		CreatedAt: feedback.GetCreatedAt(),
-		Answers:   make([]schema.GameFeedbackAnswerTable, 0, len(feedbackAnswers)),
+		CreatedAt:     feedback.GetCreatedAt(),
 	}
 
+	if comment := feedback.GetComment(); comment != nil {
+		feedbackTable.Comment = sql.NullString{
+			String: string(*comment),
+			Valid:  true,
+		}
+	}
+
+	feedbackAnswersTable := make([]schema.GameFeedbackAnswerTable, 0, len(feedbackAnswers))
 	for _, answer := range feedbackAnswers {
-		feedbackTable.Answers = append(feedbackTable.Answers, schema.GameFeedbackAnswerTable{
+		feedbackAnswersTable = append(feedbackAnswersTable, schema.GameFeedbackAnswerTable{
 			ID:         uuid.UUID(answer.GetID()),
-			FeedbackID: uuid.UUID(answer.GetFeedbackID()),
+			FeedbackID: uuid.UUID(feedback.GetID()),
 			QuestionID: uuid.UUID(answer.GetQuestionID()),
 			Answer:     answer.GetAnswer(),
 		})
 	}
 
-	err = db.Create(&feedbackTable).Error
-	if err != nil {
-		return fmt.Errorf("failed to create game feedback: %w", err)
-	}
+	return db.Transaction(func(tx *gorm.DB) error {
+		if err := tx.Create(&feedbackTable).Error; err != nil {
+			return fmt.Errorf("failed to create game feedback: %w", err)
+		}
 
-	return nil
+		if len(feedbackAnswersTable) > 0 {
+			if err := tx.Create(&feedbackAnswersTable).Error; err != nil {
+				return fmt.Errorf("failed to create game feedback answers: %w", err)
+			}
+		}
+
+		return nil
+	})
 }
