@@ -37,7 +37,7 @@ services:
     volumes:
       - trap_collection_mysql_data:/var/lib/mysql
   adminer:
-    image: adminer:latest@sha256:3a07decd833c2375ea749aa8018250c1db4859a78bd55354f797bfb591733233
+    image: adminer:latest@sha256:cb8e97bff72b58e911743a0609075446bc0881fb7eca79137d8bc73736840a2b
     restart: always
     environment:
       ADMINER_DEFAULT_SERVER: mariadb

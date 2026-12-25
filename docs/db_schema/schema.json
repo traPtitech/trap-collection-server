@@ -4257,7 +4257,7 @@
   ],
   "driver": {
     "name": "mariadb",
-    "database_version": "13.0.2-MariaDB-ubu2604",
+    "database_version": "13.1.2-MariaDB-ubu2604",
     "meta": {
       "dict": {
         "Functions": "Stored procedures and functions"
