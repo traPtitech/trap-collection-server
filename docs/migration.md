@@ -1,45 +1,41 @@
-# DB のマイグレーションについて
+# DB マイグレーション
 
-[Atlas](https://atlasgo.io/) を使っています。このツールでは、DBスキーマを宣言的に管理することができます。
+DB マイグレーションには [Atlas](https://atlasgo.io/) を使っており、DB スキーマを宣言的に管理できます。
 
 ## Atlas のインストール
 
-手元で開発を行うためにはAtlasをインストールしておく必要があります。
-公式ドキュメントのインストール手順に従ってください。
+手元で開発するには Atlas のインストールが必要です。公式ドキュメントの手順に沿って導入してください。
 
 https://atlasgo.io/getting-started#installation
 
-## マイグレーションに関係するファイル・ディレクトリ
+## 関連ファイル・ディレクトリ
 
-- [`migrations/*.sql`](../migrations/): マイグレーションファイルそのものです。タイムスタンプがついており、この順番にマイグレーションが実行されます。
-- [`migrations/atlas.sum`](../migrations/atlas.sum): マイグレーションファイルのハッシュ値が記録されています。基本的には自動で更新されますが、マイグレーションファイルを変更した場合は、`atlas migrate hash`を実行してこのファイルを更新する必要があります。
-- [`atlash.hcl`](../atlash.hcl): Atlasの設定ファイルです。DBの接続情報やマイグレーションの設定が記述されています。
-- [`src/repository/gorm2/schema/*.go`](../src/repository/gorm2/schema/): DBスキーマを定義するGoの構造体が記述されています。
+- [`migrations/*.sql`](../migrations/): マイグレーション用の SQL ファイル本体です。ファイル名にタイムスタンプがついており、その順に実行されます。
+- [`migrations/atlas.sum`](../migrations/atlas.sum): マイグレーションファイルのハッシュ値を記録するファイルです。通常は自動更新されますが、SQL ファイルを手動で編集した場合は `atlas migrate hash` で更新してください。
+- [`atlas.hcl`](../atlas.hcl): DB 接続情報やマイグレーション設定を記述した Atlas の設定ファイルです。
+- [`src/repository/gorm2/schema/*.go`](../src/repository/gorm2/schema/): DB スキーマを定義する Go の構造体を置いています。
 
 ## マイグレーションの書き方
 
-Atlas では、Declarative Workflows と Versioned Workflows の2つのワークフローをサポートしています。traP Collection では、Versioned Workflows を採用しています。ドキュメントなどで調べる際は Declarative Workflows の方を見ないように注意してください。
+Atlas には Declarative Workflows と Versioned Workflows の2種類のワークフローがあり、traP Collection では Versioned Workflows を採用しています。公式ドキュメントなどを調べるときは、Declarative Workflows の手順と混同しないよう注意してください。
 
-スキーマは Gorm の構造体を使って定義します。DBスキーマを変更したい場合は、以下の手順に従ってください。
+DB スキーマは GORM の構造体で定義します。変更時は次の手順で進めてください。
 
 ### スキーマの定義
 
-[`src/repository/gorm2/schema`](../src/repository/gorm2/schema/) に書かれている構造体を変更します。既存のテーブルを書き換えたい場合は、既存の構造体を変更します。新しいテーブルを追加したい場合は、新しい構造体を追加します。`gorm`タグがついている構造体がスキーマとして認識されます。
+[`src/repository/gorm2/schema`](../src/repository/gorm2/schema/) 内の構造体を編集します。既存テーブルの変更なら対応する構造体を書き換え、新規テーブルの追加なら新しい構造体を作成してください。`gorm` タグがついた構造体がスキーマとして認識されます。
 
 ### マイグレーションファイルの生成
 
-マイグレーションファイルを生成するには、以下のコマンドを実行します。
+次のコマンドでマイグレーション用の SQL ファイルを生成します (`<migration_name>` には `add_users_table` のような名前を指定します)。
 
 ```bash
 task migrate:new -- <migration_name>
 ```
 
-`<migration_name>` には、マイグレーションの名前を指定します。例えば、`add_users_table` のようにします。
+実行すると、[`migrations`](../migrations/) ディレクトリに SQL ファイルが作成されます。
 
-このコマンドを実行すると、[`migrations`](../migrations/)ディレクトリにマイグレーションのSQLファイルが生成されます。
-
-生成されたファイルに対して手動で変更を加えることもできます。例えば、データをINSERTしたいときなどです。
-この場合は、SQLファイルを変更した後、`atlas.sum`ファイルを更新するために以下のコマンドを実行する必要があります。
+データの INSERT を追加したい場合など、生成された SQL ファイルを手動で編集しても構いません。手動で変更したあとは、`atlas.sum` を更新するため次のコマンドを実行してください。
 
 ```bash
 atlas migrate hash
@@ -47,21 +43,19 @@ atlas migrate hash
 
 ### マイグレーションの実行
 
-マイグレーションの実行はアプリケーションに組み込まれているので、特にコマンドを実行する必要はありません。
-アプリケーションを起動すると、自動的にマイグレーションが実行されます。
+マイグレーションはアプリケーション起動時に自動で走るため、手動でコマンドを実行する必要はありません。
 
-マイグレーションの実行は[`src/repository/gorm2/db.go`](../src/repository/gorm2/db.go)で記述されています。具体的には、`migrations`ディレクトリの SQL ファイルが`embed`パッケージによってバイナリに埋め込まれており、アプリケーション起動時に Atlas が提供しているライブラリを使って実行されます。
+この仕組みは [`src/repository/gorm2/db.go`](../src/repository/gorm2/db.go) に実装されています。`migrations` ディレクトリの SQL ファイルを `embed` パッケージでバイナリに埋め込み、起動時に Atlas のライブラリ経由で適用する構成です。
 
 ## マイグレーションの削除
 
-開発中に自分が書いたマイグレーションを取りやめて書き直したいときがあると思います。その場合は、以下のコマンドを実行してください。
+開発中に作成したマイグレーションを取り消して書き直したい場合は、次のコマンドを実行します。
 
 ```bash
 task migrate:down
 ```
 
-このコマンドを実行すると、DBに適用されている最新の1つのマイグレーションが元に戻され、マイグレーションファイルが削除されます。
-マイグレーションを元に戻したいが、マイグレーションファイルは残しておきたい場合は、以下のコマンドを実行してください。
+適用済みの最新1件がロールバックされ、対応するマイグレーションファイルも削除されます。ファイルは残したままロールバックだけしたい場合は、次のコマンドを使います。
 
 ```bash
 task migrate:down:down-only
@@ -69,25 +63,24 @@ task migrate:down:down-only
 
 ## マイグレーションの Lint
 
-Atlas の Lint 機能を使って、マイグレーションファイルのチェックを行うことができます。
-ただし、通常の Atlas CLI の free plan では、Lint 機能を使うことができません。必要であれば community edition をインストールして使ってください。
-GitHub Actions の CI では community edition を使って Lint を実行しています。
-以下のコマンドを実行してください。
+Atlas の Lint 機能でマイグレーションファイルを検査できます。なお、通常の Atlas CLI (free plan) では Lint 機能を使えないため、手元で実行したい場合は community edition をインストールしてください (GitHub Actions の CI でも community edition を使っています)。
+
+手元で Lint を実行するコマンドは次のとおりです。
 
 ```bash
 atlas migrate lint --config file://atlas.ci.hcl --env local
 ```
 
-このコマンドでは、main ブランチと比較してマイグレーションが正しいかをチェックします。
-error が出た場合は、マイグレーションファイルを修正してください。warning の場合は、修正しなくても問題ありませんが、修正した方が良い場合があります。必要に応じて修正してください。
+`main` ブランチとの差分をもとにマイグレーションの妥当性をチェックします。error が出た場合はマイグレーションファイルを修正してください。warning はそのままでも問題ありませんが、直したほうがよいケースもあるため必要に応じて対応してください。
 
-Lint 結果の出力の意味がよく分からない場合は、公式ドキュメントを確認してください。
+出力メッセージの意味が分からない場合は、公式ドキュメントを参照してください。
 
 https://atlasgo.io/lint/analyzers
 
-また、Lint は GitHub Actions でも実行しています。手元で Lint が通っても、手元の main ブランチが最新でなかったり Atlas のバージョンが違ったりすると CI でエラーになることがあります。
+Lint は GitHub Actions でも実行されます。手元の `main` ブランチが古かったり、Atlas のバージョンが異なったりすると、ローカルで通っても CI でエラーになることがあります。
 
 ## 以前のマイグレーションからの移行
 
-Atlas 導入以前は、[gormigrate](https://github.com/go-gormigrate/gormigrate) を使っていました。このプログラムは [`src/repository/gorm2/migrate`](../src/repository/gorm2/migrate/) にあります。
-[`gorm2`](../src/repository/gorm2/)パッケージのソースコードには、まだ `migrate` パッケージの構造体を参照している部分があります。この構造体に対しては、新しい`schema` パッケージの構造体への型エイリアスが貼ってあり、実体は新しい `schema` パッケージの構造体になっています。`migrate` パッケージを参照している部分は徐々に `schema` パッケージの構造体に置き換えていく予定です。`migrate` パッケージは、Atlas に完全に移行した後も残しておく予定ですが、今後の新しいプログラムでは `schema` パッケージを使ってください。
+Atlas 導入以前は [gormigrate](https://github.com/go-gormigrate/gormigrate) を使っており、当時のコードは [`src/repository/gorm2/migrate`](../src/repository/gorm2/migrate/) に残っています。
+
+[`gorm2`](../src/repository/gorm2/) パッケージからの参照はすでに [`schema`](../src/repository/gorm2/schema/) パッケージへ移行済みです (`migrate` 側の構造体も `schema` パッケージへの型エイリアスになっています)。`migrate` パッケージ自体は今後も残しておく予定ですが、これから新しく書くコードでは `schema` パッケージを使ってください。
