@@ -9,3 +9,5 @@ tmp
 cache/*
 .idea
 .DS_Store
+/.agents/skills
+/.claude/skills
