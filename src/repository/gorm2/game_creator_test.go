@@ -1244,6 +1244,126 @@ func TestUpsertGameCreatorPresetJobsRelations(t *testing.T) {
 	}
 }
 
+func TestUpsertGameCreatorCustomJobsRelations(t *testing.T) {
+	db, err := testDB.getDB(t.Context())
+	require.NoError(t, err)
+
+	game := schema.GameTable2{
+		ID:               uuid.New(),
+		Name:             "test game",
+		VisibilityTypeID: 1,
+	}
+	require.NoError(t, db.Create(&game).Error)
+	t.Cleanup(func() {
+		require.NoError(t, db.WithContext(context.Background()).Unscoped().Delete(&game).Error)
+	})
+
+	customJob1 := schema.GameCreatorCustomJobTable{ID: uuid.New(), GameID: game.ID, DisplayName: "Custom Job 1"}
+	customJob2 := schema.GameCreatorCustomJobTable{ID: uuid.New(), GameID: game.ID, DisplayName: "Custom Job 2"}
+	customJobs := []schema.GameCreatorCustomJobTable{customJob1, customJob2}
+	require.NoError(t, db.Create(&customJobs).Error)
+	t.Cleanup(func() {
+		require.NoError(t, db.WithContext(context.Background()).Delete(&customJobs).Error)
+	})
+
+	creator1 := schema.GameCreatorTable{
+		ID:                uuid.New(),
+		GameID:            game.ID,
+		UserID:            uuid.New(),
+		UserName:          "creator1",
+		CustomCreatorJobs: []schema.GameCreatorCustomJobTable{customJob1},
+	}
+	creator2 := schema.GameCreatorTable{
+		ID:       uuid.New(),
+		GameID:   game.ID,
+		UserID:   uuid.New(),
+		UserName: "creator2",
+	}
+	creatorID1 := values.GameCreatorID(creator1.ID)
+	creatorID2 := values.GameCreatorID(creator2.ID)
+	jobID1 := values.GameCreatorJobID(customJob1.ID)
+	jobID2 := values.GameCreatorJobID(customJob2.ID)
+
+	type creatorCustomJobRelation struct {
+		creatorID   uuid.UUID
+		customJobID uuid.UUID
+	}
+	existingRelation := creatorCustomJobRelation{creatorID: creator1.ID, customJobID: customJob1.ID}
+
+	testCases := map[string]struct {
+		input         map[values.GameCreatorID][]values.GameCreatorJobID
+		wantRelations []creatorCustomJobRelation
+		wantErr       error
+	}{
+		"空のmapを渡した時、何も起きない": {
+			wantRelations: []creatorCustomJobRelation{existingRelation},
+		},
+		"空のジョブ一覧を渡した時、何も起きない": {
+			input:         map[values.GameCreatorID][]values.GameCreatorJobID{creatorID1: {}},
+			wantRelations: []creatorCustomJobRelation{existingRelation},
+		},
+		"登録済みのジョブと重複するジョブを含めて複数のcreatorに追加できる": {
+			input: map[values.GameCreatorID][]values.GameCreatorJobID{
+				creatorID1: {jobID1, jobID2, jobID2},
+				creatorID2: {jobID1},
+			},
+			wantRelations: []creatorCustomJobRelation{
+				existingRelation,
+				{creatorID: creator1.ID, customJobID: customJob2.ID},
+				{creatorID: creator2.ID, customJobID: customJob1.ID},
+			},
+		},
+		"存在しないジョブを指定した場合ErrForeignKeyViolated": {
+			input: map[values.GameCreatorID][]values.GameCreatorJobID{
+				creatorID1: {jobID2, values.NewGameCreatorJobID()},
+			},
+			wantRelations: []creatorCustomJobRelation{existingRelation},
+			wantErr:       repository.ErrForeignKeyViolated,
+		},
+		"存在しないcreatorを指定した場合ErrForeignKeyViolated": {
+			input: map[values.GameCreatorID][]values.GameCreatorJobID{
+				values.NewGameCreatorID(): {jobID1},
+			},
+			wantRelations: []creatorCustomJobRelation{existingRelation},
+			wantErr:       repository.ErrForeignKeyViolated,
+		},
+	}
+
+	repo := NewGameCreator(testDB)
+	for name, testCase := range testCases {
+		t.Run(name, func(t *testing.T) {
+			ctx := t.Context()
+			db, err := testDB.getDB(ctx)
+			require.NoError(t, err)
+
+			creators := []schema.GameCreatorTable{creator1, creator2}
+			require.NoError(t, db.Create(&creators).Error)
+			t.Cleanup(func() {
+				require.NoError(t, db.WithContext(context.Background()).Select(clause.Associations).Delete(&creators).Error)
+			})
+
+			err = repo.UpsertGameCreatorCustomJobsRelations(ctx, testCase.input)
+			if testCase.wantErr != nil {
+				assert.ErrorIs(t, err, testCase.wantErr)
+			} else {
+				assert.NoError(t, err)
+			}
+
+			var result []schema.GameCreatorTable
+			err = db.Preload("CustomCreatorJobs").Where("game_id = ?", game.ID).Find(&result).Error
+			require.NoError(t, err)
+
+			var relations []creatorCustomJobRelation
+			for _, creator := range result {
+				for _, job := range creator.CustomCreatorJobs {
+					relations = append(relations, creatorCustomJobRelation{creatorID: creator.ID, customJobID: job.ID})
+				}
+			}
+			assert.ElementsMatch(t, testCase.wantRelations, relations)
+		})
+	}
+}
+
 func TestDeleteGameCreator(t *testing.T) {
 	creator1ID := uuid.New()
 	game1ID := uuid.New()
