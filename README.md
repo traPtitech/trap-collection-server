@@ -2,8 +2,8 @@
 
 [![codecov](https://codecov.io/gh/traPtitech/trap-collection-server/branch/main/graph/badge.svg)](https://codecov.io/gh/traPtitech/trap-collection-server)
 [![](https://github.com/traPtitech/trap-collection-server/workflows/Release/badge.svg)](https://github.com/traPtitech/trap-collection-server/actions)
-[![OpenAPI(v1)](https://img.shields.io/badge/OpenAPI(v1)-docs-brightgreen)](https://apis.trap.jp/?urls.primaryName=traP%20Collection%20v1%20API)
-[![OpenAPI(v2)](https://img.shields.io/badge/OpenAPI(v2)-docs-brightgreen)](https://apis.trap.jp/?urls.primaryName=traP%20Collection%20v2%20API)
+[![OpenAPI(v1)](<https://img.shields.io/badge/OpenAPI(v1)-docs-brightgreen>)](https://apis.trap.jp/?urls.primaryName=traP%20Collection%20v1%20API)
+[![OpenAPI(v2)](<https://img.shields.io/badge/OpenAPI(v2)-docs-brightgreen>)](https://apis.trap.jp/?urls.primaryName=traP%20Collection%20v2%20API)
 [![go report](https://goreportcard.com/badge/traPtitech/trap-collection-server)](https://goreportcard.com/report/traPtitech/trap-collection-server)
 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/traPtitech/trap-collection-server)
 
@@ -28,6 +28,22 @@ task
 ```
 
 `src/service/mock` ディレクトリなどにファイルが生成されていればよいです。
+
+## プロジェクト用スキルのインストール（任意）
+
+このプロジェクト独自のエージェント用スキルは [`skills/`](skills/) にあります。Codex や Claude Code で使う場合は、リポジトリのルートで対応するコマンドを実行してください。`skills-lock.json` に記録されたスキルを、内容のハッシュを検証してインストールします。[Skills CLI の復元手順](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-install)
+
+```bash
+# Codex
+skills install --frozen-lockfile -a codex
+
+# Claude Code
+skills install --frozen-lockfile -a claude-code
+```
+
+`skills` コマンドが未導入の場合は、`npx skills install ...` で実行できます。
+
+スキルを追加・更新するときは、`skills/` 以下の原本を編集し、`skills add ./skills --skill "<スキル名>" -a codex`（Claude Code の場合は `-a claude-code`）でロックファイルを更新します。原本とロックファイルは同じコミットに含めてください。
 
 ## 開発環境の起動
 
