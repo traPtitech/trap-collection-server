@@ -7,7 +7,7 @@ import (
 	"slices"
 
 	"github.com/labstack/echo/v5"
-	echomiddleware "github.com/oapi-codegen/echo-middleware"
+	echomiddleware "github.com/oapi-codegen/echo-v5-middleware"
 )
 
 // isFileUploadRequest はファイルをアップロードするエンドポイントならtrueを返す。
@@ -52,7 +52,7 @@ func (checker *Checker) fileUploadAuthMiddleware(next echo.HandlerFunc) echo.Han
 			return next(c)
 		}
 
-		// ref: [github.com/oapi-codegen/echo-middleware.GetEchoContext]
+		// ref: [echomiddleware.GetEchoContext]
 		// ここで *echo.Context を context.Context に詰め込んでおかないと、GameMaintainerAuthChecker 内で取得できない。
 		ctx := context.WithValue(c.Request().Context(), echomiddleware.EchoContextKey, c) //nolint:staticcheck
 

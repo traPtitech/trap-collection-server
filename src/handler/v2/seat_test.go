@@ -334,8 +334,7 @@ func TestPatchSeatStatus(t *testing.T) {
 			c, _, rec := setupTestRequest(t, http.MethodPatch, fmt.Sprintf("/seats/%d", testCase.seatID), withJSONBody(t, testCase.req))
 
 			c.SetPath("/seats/:seatID")
-			c.SetParamNames("seatID")
-			c.SetParamValues(strconv.Itoa(int(testCase.seatID)))
+			c.SetPathValues(echo.PathValues{{Name: "seatID", Value: strconv.Itoa(int(testCase.seatID))}})
 
 			if testCase.executeUpdateSeatStatus {
 				var status values.SeatStatus

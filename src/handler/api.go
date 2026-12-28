@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"log/slog"
 
-	"github.com/labstack/echo-contrib/prometheus"
+	"github.com/labstack/echo-contrib/v5/echoprometheus"
 	"github.com/labstack/echo/v5"
 	"github.com/labstack/echo/v5/middleware"
 
@@ -64,9 +64,8 @@ func (api *API) Start() error {
 		},
 	}))
 
-	p := prometheus.NewPrometheus("echo", nil)
-	p.MetricsPath = metricsPath
-	p.Use(e)
+	e.Use(echoprometheus.NewMiddleware("echo"))
+	e.GET(metricsPath, echoprometheus.NewHandler())
 
 	api.session.Use(e)
 

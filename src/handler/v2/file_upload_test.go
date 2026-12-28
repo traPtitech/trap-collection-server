@@ -4,6 +4,7 @@ import (
 	"net/http"
 	"testing"
 
+	"github.com/labstack/echo/v5"
 	"github.com/stretchr/testify/assert"
 )
 
@@ -59,8 +60,7 @@ func Test_isFileUploadRequest(t *testing.T) {
 			t.Parallel()
 
 			c, _, _ := setupTestRequest(t, testCase.method, testCase.path, nil)
-			c.SetParamNames("gameID")
-			c.SetParamValues(testCase.gameID)
+			c.SetPathValues(echo.PathValues{{Name: "gameID", Value: testCase.gameID}})
 
 			got := isFileUploadRequest(c)
 

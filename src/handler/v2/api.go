@@ -7,10 +7,10 @@ import (
 	"fmt"
 
 	"github.com/getkin/kin-openapi/openapi3filter"
-	"github.com/labstack/echo-contrib/prometheus"
+	"github.com/labstack/echo-contrib/v5/echoprometheus"
 	"github.com/labstack/echo/v5"
 	"github.com/labstack/echo/v5/middleware"
-	echomiddleware "github.com/oapi-codegen/echo-middleware"
+	echomiddleware "github.com/oapi-codegen/echo-v5-middleware"
 	"github.com/traPtitech/trap-collection-server/src/handler/v2/openapi"
 )
 
@@ -86,9 +86,8 @@ func (api *API) Start(addr string) error {
 	e.Use(middleware.Recover())
 	e.Use(middleware.RequestLogger())
 
-	p := prometheus.NewPrometheus("echo", nil)
-	p.MetricsPath = "/api/metrics"
-	p.Use(e)
+	e.Use(echoprometheus.NewMiddleware("echo"))
+	e.GET("/api/metrics", echoprometheus.NewHandler())
 
 	api.Use(e)
 	err := api.setRoutes(e)

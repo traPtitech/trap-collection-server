@@ -10,7 +10,7 @@ import (
 
 	"github.com/labstack/echo/v5"
 	"github.com/mazrean/formstream"
-	echoform "github.com/mazrean/formstream/echo"
+	httpform "github.com/mazrean/formstream/http"
 	"github.com/traPtitech/trap-collection-server/src/domain"
 	"github.com/traPtitech/trap-collection-server/src/domain/values"
 	"github.com/traPtitech/trap-collection-server/src/handler/v2/openapi"
@@ -69,7 +69,7 @@ func (gameFile GameFile) GetGameFiles(c *echo.Context, gameID openapi.GameIDInPa
 // ゲームファイルの作成
 // (POST /games/{gameID}/files)
 func (gameFile GameFile) PostGameFile(c *echo.Context, gameID openapi.GameIDInPath) error {
-	parser, err := echoform.NewParser(c)
+	parser, err := httpform.NewParser(c.Request())
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, "invalid request")
 	}

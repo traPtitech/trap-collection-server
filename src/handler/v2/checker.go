@@ -12,7 +12,7 @@ import (
 	"github.com/getkin/kin-openapi/openapi3filter"
 	"github.com/google/uuid"
 	"github.com/labstack/echo/v5"
-	echomiddleware "github.com/oapi-codegen/echo-middleware"
+	echomiddleware "github.com/oapi-codegen/echo-v5-middleware"
 	"github.com/traPtitech/trap-collection-server/src/domain"
 	"github.com/traPtitech/trap-collection-server/src/domain/values"
 	"github.com/traPtitech/trap-collection-server/src/service"
@@ -95,7 +95,6 @@ func (checker *Checker) NotImplementedChecker(context.Context, *openapi3filter.A
 // traPのメンバーかどうかをチェックするチェッカー
 func (checker *Checker) TrapMemberAuthChecker(ctx context.Context, _ *openapi3filter.AuthenticationInput) error {
 	c := echomiddleware.GetEchoContext(ctx)
-	// GetEchoContextの内部実装をみるとnilがかえりうるので、
 	// ここではありえないはずだが念の為チェックする
 	if c == nil {
 		log.Printf("error: failed to get echo context\n")
@@ -105,7 +104,7 @@ func (checker *Checker) TrapMemberAuthChecker(ctx context.Context, _ *openapi3fi
 	ok, message, err := checker.checkTrapMemberAuth(c)
 	if err != nil {
 		log.Printf("error: failed to check launcher auth: %v\n", err)
-		return echo.NewHTTPError(http.StatusInternalServerError)
+		return echo.NewHTTPError(http.StatusInternalServerError, http.StatusText(http.StatusInternalServerError))
 	}
 
 	if !ok {
@@ -131,7 +130,7 @@ func (checker *Checker) GameInfoVisibilityChecker(ctx context.Context, ai *opena
 	ok, _, err := checker.checkTrapMemberAuth(c)
 	if err != nil {
 		log.Printf("error: failed to check member auth: %v\n", err)
-		return echo.NewHTTPError(http.StatusInternalServerError)
+		return echo.NewHTTPError(http.StatusInternalServerError, http.StatusText(http.StatusInternalServerError))
 	}
 
 	// 部員だったら全て通す
@@ -170,7 +169,7 @@ func (checker *Checker) GameFileVisibilityChecker(ctx context.Context, ai *opena
 	ok, _, err := checker.checkTrapMemberAuth(c)
 	if err != nil {
 		log.Printf("error: failed to check member auth: %v\n", err)
-		return echo.NewHTTPError(http.StatusInternalServerError)
+		return echo.NewHTTPError(http.StatusInternalServerError, http.StatusText(http.StatusInternalServerError))
 	}
 
 	// 部員だったら全て通す
@@ -243,7 +242,6 @@ func (checker *Checker) checkTrapMemberAuth(c *echo.Context) (bool, string, erro
 // traPCollectionのadminであるかを調べるチェッカー
 func (checker *Checker) AdminAuthChecker(ctx context.Context, _ *openapi3filter.AuthenticationInput) error {
 	c := echomiddleware.GetEchoContext(ctx)
-	// GetEchoContextの内部実装をみるとnilがかえりうるので、
 	// ここではありえないはずだが念の為チェックする
 	if c == nil {
 		log.Printf("error: failed to get echo context\n")
@@ -280,7 +278,6 @@ func (checker *Checker) AdminAuthChecker(ctx context.Context, _ *openapi3filter.
 // そのゲームのowner(administrator)であるかどうかを調べるチェッカー
 func (checker *Checker) GameOwnerAuthChecker(ctx context.Context, _ *openapi3filter.AuthenticationInput) error {
 	c := echomiddleware.GetEchoContext(ctx)
-	// GetEchoContextの内部実装をみるとnilがかえりうるので、
 	// ここではありえないはずだが念の為チェックする
 	if c == nil {
 		log.Printf("error: failed to get echo context\n")
@@ -342,7 +339,6 @@ func (checker *Checker) GameOwnerAuthChecker(ctx context.Context, _ *openapi3fil
 // IMPORTANT: [(*Checker).FileUploadAuthMiddleware] は、この関数の第2引数が使われていないことに依存した実装になっている。
 func (checker *Checker) GameMaintainerAuthChecker(ctx context.Context, _ *openapi3filter.AuthenticationInput) error {
 	c := echomiddleware.GetEchoContext(ctx)
-	// GetEchoContextの内部実装をみるとnilがかえりうるので、
 	// ここではありえないはずだが念の為チェックする
 	if c == nil {
 		log.Printf("error: failed to get echo context\n")
@@ -400,7 +396,6 @@ func (checker *Checker) GameMaintainerAuthChecker(ctx context.Context, _ *openap
 
 func (checker *Checker) EditionAuthChecker(ctx context.Context, ai *openapi3filter.AuthenticationInput) error {
 	c := echomiddleware.GetEchoContext(ctx)
-	// GetEchoContextの内部実装をみるとnilがかえりうるので、
 	// ここではありえないはずだが念の為チェックする
 	if c == nil {
 		log.Printf("error: failed to get echo context\n")
@@ -410,7 +405,7 @@ func (checker *Checker) EditionAuthChecker(ctx context.Context, ai *openapi3filt
 	_, _, ok, message, err := checker.checkEditionAuth(c, ai)
 	if err != nil {
 		log.Printf("error: failed to check edition auth: %v\n", err)
-		return echo.NewHTTPError(http.StatusInternalServerError)
+		return echo.NewHTTPError(http.StatusInternalServerError, http.StatusText(http.StatusInternalServerError))
 	}
 
 	if !ok {
@@ -422,7 +417,6 @@ func (checker *Checker) EditionAuthChecker(ctx context.Context, ai *openapi3filt
 
 func (checker *Checker) EditionGameFileAuthChecker(ctx context.Context, ai *openapi3filter.AuthenticationInput) error {
 	c := echomiddleware.GetEchoContext(ctx)
-	// GetEchoContextの内部実装をみるとnilがかえりうるので、
 	// ここではありえないはずだが念の為チェックする
 	if c == nil {
 		log.Printf("error: failed to get echo context\n")
@@ -464,7 +458,6 @@ func (checker *Checker) EditionGameFileAuthChecker(ctx context.Context, ai *open
 
 func (checker *Checker) EditionGameImageAuthChecker(ctx context.Context, ai *openapi3filter.AuthenticationInput) error {
 	c := echomiddleware.GetEchoContext(ctx)
-	// GetEchoContextの内部実装をみるとnilがかえりうるので、
 	// ここではありえないはずだが念の為チェックする
 	if c == nil {
 		log.Printf("error: failed to get echo context\n")
@@ -506,7 +499,6 @@ func (checker *Checker) EditionGameImageAuthChecker(ctx context.Context, ai *ope
 
 func (checker *Checker) EditionGameVideoAuthChecker(ctx context.Context, ai *openapi3filter.AuthenticationInput) error {
 	c := echomiddleware.GetEchoContext(ctx)
-	// GetEchoContextの内部実装をみるとnilがかえりうるので、
 	// ここではありえないはずだが念の為チェックする
 	if c == nil {
 		log.Printf("error: failed to get echo context\n")
@@ -548,7 +540,6 @@ func (checker *Checker) EditionGameVideoAuthChecker(ctx context.Context, ai *ope
 
 func (checker *Checker) EditionGameFeedbackAuthChecker(ctx context.Context, ai *openapi3filter.AuthenticationInput) error {
 	c := echomiddleware.GetEchoContext(ctx)
-	// GetEchoContextの内部実装をみるとnilがかえりうるので、
 	// ここではありえないはずだが念の為チェックする
 	if c == nil {
 		log.Printf("error: failed to get echo context\n")
@@ -590,17 +581,16 @@ func (checker *Checker) EditionGameFeedbackAuthChecker(ctx context.Context, ai *
 
 func (checker *Checker) EditionIDAuthChecker(ctx context.Context, ai *openapi3filter.AuthenticationInput) error {
 	c := echomiddleware.GetEchoContext(ctx)
-	// GetEchoContextの内部実装をみるとnilがかえりうるので、
 	// ここではありえないはずだが念の為チェックする
 	if c == nil {
 		log.Printf("error: failed to get echo context\n")
-		return echo.NewHTTPError(http.StatusInternalServerError)
+		return echo.NewHTTPError(http.StatusInternalServerError, http.StatusText(http.StatusInternalServerError))
 	}
 
 	_, edition, ok, message, err := checker.checkEditionAuth(c, ai)
 	if err != nil {
 		log.Printf("error: failed to check edition auth: %v\n", err)
-		return echo.NewHTTPError(http.StatusInternalServerError)
+		return echo.NewHTTPError(http.StatusInternalServerError, http.StatusText(http.StatusInternalServerError))
 	}
 
 	if !ok {
