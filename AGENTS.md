@@ -20,7 +20,7 @@
 | Lint(diff対象)         | `task lint`                | 古いコードは無理に直さない                       |
 | 自動修正試行           | `task lint:fix`            | 可能な範囲で整形                                 |
 | 新規マイグレーション   | `task migrate:new -- name` | 空テンプレ生成                                   |
-| マイグレーション Lint  | `task migrate:lint`        | 順序/競合検証                                    |
+| マイグレーション Lint  | `atlas migrate lint --config file://atlas.ci.hcl --env local` | 順序/競合検証。community edition の Atlas が必要 |
 | DB スキーマ Doc の生成 | `task tbls`                | `docs/db_schema` 更新                            |
 | 全停止                 | `task down`                | dev + tbls 停止                                  |
 | DB データ削除          | `task clean:db`            | 破壊的操作注意                                   |
@@ -106,5 +106,7 @@ for name, testCase := range testCases { t.Run(name, func(t *testing.T) { /* requ
 | このアプリが扱う概念 (game, edition, game role, visibility など) | [docs/domain.md](docs/domain.md) |
 | 開発環境の構築、コード生成、テスト、lint の手順 | [docs/development.md](docs/development.md) |
 | DB マイグレーション | [docs/migration.md](docs/migration.md) |
+| デプロイ、環境変数、依存パッケージの更新 | [docs/operation.md](docs/operation.md) |
+| 実装途中の機能、既知の問題 | [docs/handover.md](docs/handover.md) |
 | DB スキーマ (tbls で自動生成) | [docs/db_schema/README.md](docs/db_schema/README.md) |
 | 機能ごとの設計書 | [docs/design/](docs/design/) |

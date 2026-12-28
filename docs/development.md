@@ -53,7 +53,7 @@ task dev
 
 - API サーバー: http://localhost:3000
 - 管理画面 (Web UI): http://localhost:8080
-- [Adminer](https://www.adminer.org/): http://localhost:8081
+- [Adminer](https://www.adminer.org/): http://localhost:8081 (ユーザー名 `root`、パスワード `pass`、データベース `trap_collection`)
 
 開発環境でアップロードしたファイルは、ローカルの `cache` ディレクトリに保存されます。
 
@@ -61,6 +61,18 @@ task dev
 
 ```bash
 task down
+```
+
+### 自分を admin にする
+
+edition の作成など admin 権限が必要な操作を試すときは、自分を admin として登録します。
+
+1. http://localhost:8080 からログインします。
+2. 同じブラウザで http://localhost:8080/api/v2/users/me を開き、`id` の値 (UUID) を控えます。
+3. Adminer で次の SQL を実行します。
+
+```sql
+INSERT INTO admins (user_id) VALUES ('<控えた UUID>');
 ```
 
 ### 管理画面の更新
@@ -73,9 +85,10 @@ task update-frontend
 
 ### DB のデータ削除
 
-次のコマンドで DB のデータを削除できます。
+次のコマンドで開発環境を停止し、DB のデータをすべて削除できます。開発環境のコンテナが残っていると削除に失敗するため、先に `task down` を実行してください。
 
 ```bash
+task down
 task clean:db
 ```
 
@@ -111,12 +124,33 @@ GitHub Actions でも同様に `main` ブランチとの差分を検査してい
 
 ## DB スキーマドキュメントの再生成
 
-DB スキーマのドキュメントは [tbls](https://github.com/k1LoW/tbls) で生成しており、[db_schema](db_schema/README.md) から参照できます。再生成するときは次のコマンドを実行します。
+DB スキーマのドキュメントは [tbls](https://github.com/k1LoW/tbls) で生成しており、[db_schema](db_schema/README.md) から参照できます。マイグレーションを追加したときは、次のコマンドで再生成し、差分をコミットしてください。
 
 ```bash
 task tbls
 ```
 
+`is up to date` と表示されて再生成されないときは、CI と同じコマンドを直接実行してください。
+
+```bash
+docker compose -f docker/tbls/compose.yaml run --rm tbls
+```
+
 ## API スキーマ
 
 API スキーマは OpenAPI で定義しており、[openapi/v2.yaml](openapi/v2.yaml) に記述されています。`src/handler/v2/openapi` 以下のコードはこの定義から生成されます。仕様をブラウザで確認したい場合は、[traP API ドキュメント](https://apis.trap.jp/?urls.primaryName=traP%20Collection%20v2%20API) を参照してください。
+
+## CI
+
+PR を作ると、[CI ワークフロー](../.github/workflows/ci.yaml) で次のジョブが動きます。Migrate Lint 以外は、`main` へのマージに必須です。
+
+| ジョブ | 内容 | 失敗したとき |
+| --- | --- | --- |
+| Build | サーバーのビルド | `task` でコードを再生成し、ビルドエラーを直す |
+| Test | すべてのテスト | `task test` で再現する |
+| Lint | golangci-lint | `task lint` で確認する |
+| Spectral | OpenAPI スキーマの検査 | [`docs/openapi`](openapi/) の指摘された箇所を直す |
+| tbls | DB スキーマドキュメントが最新かの確認 | `task tbls` を実行し、差分をコミットする |
+| Migrate Lint | マイグレーションの検査 (bot の PR では動かない) | [migration.md](migration.md#マイグレーションの-lint) を参照 |
+
+マージには、コードオーナーの承認も必要です。マージ後のデプロイとリリースの手順は [運用ガイド](operation.md) を参照してください。

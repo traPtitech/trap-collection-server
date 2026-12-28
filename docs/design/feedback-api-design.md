@@ -9,6 +9,17 @@
 - [#1316 フィードバック機能のOpenAPIとDBスキーマの設計](https://github.com/traPtitech/trap-collection-server/issues/1316)
 - [#1283 ゲーム班へのフィードバックヒアリング](https://github.com/traPtitech/trap-collection-server/issues/1283) (完了)
 
+### 現在の状況 (2026-12-24)
+
+DB スキーマ、OpenAPI 定義、domain と、フィードバック設定の取得 API (`GET /games/{gameID}/feedback-config`) が実装済みです。残りの作業は [実装フェーズ](#実装フェーズ) を参照してください。
+
+この設計書を書いたあとに、次の点が変わっています。以降の記述と食い違う場合は、[`docs/openapi/v2.yaml`](../openapi/v2.yaml) と [`src/repository/gorm2/schema/v2.go`](../../src/repository/gorm2/schema/v2.go) を正としてください。
+
+- フィードバック機能の on/off は、質問の一括設定から切り離し、`GET` / `PATCH /games/{gameID}/feedback-config` で扱う
+- フィードバックの送信先は `POST /games/{gameID}/feedbacks` で、ゲームバージョンはリクエストボディの `gameVersionID` で指定する
+- `game_feedbacks` に `edition_id` はなく、フィードバックはエディションに紐づかない
+- `feedback_questions` に `deleted_at` はなく、質問の状態は「有効」と「アーカイブ」の2つだけになった
+
 ## 要件まとめ
 
 ### ヒアリング結果からの決定事項
@@ -120,7 +131,7 @@ type GameFeedbackAnswerTable struct {
 
 ### マイグレーションファイル（生成済み）
 
-`migrations/20260225125932_create_game_feedbacks.sql`
+`migrations/20260319134803_create_game_feedbacks.sql`
 
 ---
 
@@ -130,9 +141,11 @@ type GameFeedbackAnswerTable struct {
 
 | メソッド | パス | 認証 | 説明 |
 |---------|------|------|------|
-| GET | `/games/{gameID}/feedback-questions` | GameMaintainerAuth or EditionAuth | フィードバック質問一覧取得（有効な質問のみ） |
+| GET | `/games/{gameID}/feedback-config` | GameMaintainerAuth or EditionGameFeedbackAuth | フィードバック設定の取得（実装済み） |
+| PATCH | `/games/{gameID}/feedback-config` | GameMaintainerAuth | フィードバック設定の更新 |
+| GET | `/games/{gameID}/feedback-questions` | GameMaintainerAuth or EditionGameFeedbackAuth | フィードバック質問一覧取得（有効な質問のみ） |
 | PUT | `/games/{gameID}/feedback-questions` | GameMaintainerAuth | フィードバック質問の一括設定 |
-| POST | `/editions/{editionID}/games/{gameID}/feedbacks` | EditionAuth | フィードバック送信（ランチャー用） |
+| POST | `/games/{gameID}/feedbacks` | EditionGameFeedbackAuth | フィードバック送信（ランチャー用） |
 | GET | `/games/{gameID}/feedbacks` | TrapMemberAuth | ゲームのフィードバック一覧取得 |
 | GET | `/games/{gameID}/versions/{gameVersionID}/feedbacks` | TrapMemberAuth | ゲームバージョンのフィードバック一覧取得 |
 
@@ -209,20 +222,23 @@ FeedbackAnswer:
 ### Phase 2: OpenAPI定義 ✅ 完了
 - [x] `docs/openapi/v2.yaml` にAPI定義を追加
 
-### Phase 3: Domain層実装（TODO）
-- [ ] `src/domain/` にフィードバック関連のエンティティを定義
-- [ ] `src/domain/values/` にフィードバック関連の値オブジェクトを追加
+### Phase 3: Domain層実装 ✅ 完了
+- [x] `src/domain/` にフィードバック関連のエンティティを定義
+- [x] `src/domain/values/` にフィードバック関連の値オブジェクトを追加
 
-### Phase 4: Repository層実装（TODO）
-- [ ] `src/repository/` にインターフェースを定義
-- [ ] `src/repository/gorm2/` に実装を追加
+### Phase 4: Repository層実装（一部完了）
+- [x] `GetFeedbackConfig` の実装
+- [ ] `src/repository/` に残りのメソッドのインターフェースを定義
+- [ ] `src/repository/gorm2/` に残りのメソッドの実装を追加
 
-### Phase 5: Service層実装（TODO）
-- [ ] `src/service/v2/` にビジネスロジックを実装
+### Phase 5: Service層実装（一部完了）
+- [x] `GetFeedbackConfig` の実装
+- [ ] `src/service/v2/` に残りのビジネスロジックを実装
 
-### Phase 6: Handler層実装（TODO）
-- [ ] `go generate` でハンドラーコードを生成
-- [ ] `src/handler/v2/` にAPIハンドラーを実装
+### Phase 6: Handler層実装（一部完了）
+- [x] `GetFeedbackConfig` の実装
+- [x] `go generate` でハンドラーコードを生成
+- [ ] `src/handler/v2/` に残りのAPIハンドラーを実装
 
 ### Phase 7: テスト（TODO）
 - [ ] 各層のユニットテスト
@@ -275,3 +291,4 @@ FeedbackAnswer:
 | 2026-01-21 | 仕様に基づきシンプル化（Yes/No形式のみ、自由記述欄はフィードバック全体に1つ） |
 | 2026-02-25 | 5段階評価対応、回答をintに変更、APIをPUT一括設定方式に変更 |
 | 2026-02-25 | 質問をゲーム単位に変更（edition_id除去）、アーカイブ機能追加、フィードバックon/off機能追加 |
+| 2026-12-24 | 現在の実装状況と、設計後に変わった点を追記 |

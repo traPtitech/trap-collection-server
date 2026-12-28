@@ -42,10 +42,12 @@ OAuth クライアントの設定方法をはじめとした詳しい手順は�
 | [開発ガイド](docs/development.md) | 開発環境の構築、コード生成、テスト、lint の手順 |
 | [アーキテクチャ](docs/architecture.md) | 設計方針、各パッケージの役割と依存関係、ディレクトリ構成 |
 | [このアプリが扱う概念](docs/domain.md) | game・edition・visibility などの用語と概念 |
+| [運用ガイド](docs/operation.md) | デプロイとリリース、環境変数、admin の登録、依存パッケージの更新 |
 | [マイグレーション](docs/migration.md) | Atlas を使った DB マイグレーションの手順 |
 | [DB スキーマ](docs/db_schema/README.md) | tbls で自動生成された DB スキーマ定義 |
 | [API スキーマ](docs/openapi/v2.yaml) | OpenAPI スキーマ ([traP API ドキュメント](https://apis.trap.jp/?urls.primaryName=traP%20Collection%20v2%20API) でも閲覧可能) |
 | [設計書](docs/design/) | 機能ごとの設計書 |
+| [引き継ぎメモ](docs/handover.md) | 実装途中の機能、既知の問題、引き継ぎ時に確認すること |
 | [AGENTS.md](AGENTS.md) | AI エージェント向けの開発ガイド |
 
 このほか、部内 wiki にも解説があります。また、[DeepWiki](https://deepwiki.com/traPtitech/trap-collection-server) では AI が生成したドキュメントの閲覧や AI への質問ができます。ただし、最新のコードが反映されているとは限らないため注意してください。
