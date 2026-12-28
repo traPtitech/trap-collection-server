@@ -5,7 +5,7 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/labstack/echo/v4"
+	"github.com/labstack/echo/v5"
 	"github.com/traPtitech/trap-collection-server/src/domain/values"
 	"github.com/traPtitech/trap-collection-server/src/handler/v2/openapi"
 	"github.com/traPtitech/trap-collection-server/src/service"
@@ -23,7 +23,7 @@ func NewSeat(seatService service.Seat) *Seat {
 
 // 座席一覧の取得
 // (GET /seats)
-func (seat *Seat) GetSeats(c echo.Context) error {
+func (seat *Seat) GetSeats(c *echo.Context) error {
 	seats, err := seat.seatService.GetSeats(c.Request().Context())
 	if err != nil {
 		log.Printf("error: failed to get seats: %v\n", err)
@@ -54,7 +54,7 @@ func (seat *Seat) GetSeats(c echo.Context) error {
 
 // 席数の変更
 // (POST /seats)
-func (seat *Seat) PostSeat(c echo.Context) error {
+func (seat *Seat) PostSeat(c *echo.Context) error {
 	var req openapi.PostSeatRequest
 	err := c.Bind(&req)
 	if err != nil {
@@ -96,7 +96,7 @@ func (seat *Seat) PostSeat(c echo.Context) error {
 
 // 席の変更
 // (PATCH /seats/{seatID})
-func (seat *Seat) PatchSeatStatus(c echo.Context, seatID openapi.SeatIDInPath) error {
+func (seat *Seat) PatchSeatStatus(c *echo.Context, seatID openapi.SeatIDInPath) error {
 	var req openapi.PatchSeatStatusRequest
 	err := c.Bind(&req)
 	if err != nil {

@@ -8,7 +8,7 @@ import (
 	"net/url"
 
 	"github.com/google/uuid"
-	"github.com/labstack/echo/v4"
+	"github.com/labstack/echo/v5"
 	"github.com/traPtitech/trap-collection-server/pkg/option"
 	"github.com/traPtitech/trap-collection-server/src/domain"
 	"github.com/traPtitech/trap-collection-server/src/domain/values"
@@ -28,7 +28,7 @@ func NewEdition(editionService service.Edition) *Edition {
 
 // エディション一覧の取得
 // (GET /editions)
-func (edition *Edition) GetEditions(c echo.Context) error {
+func (edition *Edition) GetEditions(c *echo.Context) error {
 	editions, err := edition.editionService.GetEditions(c.Request().Context())
 	if err != nil {
 		log.Printf("error: failed to get editions: %v\n", err)
@@ -62,7 +62,7 @@ func (edition *Edition) GetEditions(c echo.Context) error {
 
 // エディションの作成
 // (POST /editions)
-func (edition *Edition) PostEdition(c echo.Context) error {
+func (edition *Edition) PostEdition(c *echo.Context) error {
 	var req openapi.NewEdition
 	err := c.Bind(&req)
 	if err != nil {
@@ -129,7 +129,7 @@ func (edition *Edition) PostEdition(c echo.Context) error {
 
 // エディションの削除
 // (DELETE /editions/{editionID})
-func (edition *Edition) DeleteEdition(ctx echo.Context, editionID openapi.EditionIDInPath) error {
+func (edition *Edition) DeleteEdition(ctx *echo.Context, editionID openapi.EditionIDInPath) error {
 	err := edition.editionService.DeleteEdition(ctx.Request().Context(), values.NewEditionIDFromUUID(editionID))
 	if errors.Is(err, service.ErrInvalidEditionID) {
 		return echo.NewHTTPError(http.StatusBadRequest, "invalid edition id")
@@ -144,7 +144,7 @@ func (edition *Edition) DeleteEdition(ctx echo.Context, editionID openapi.Editio
 
 // エディション情報の取得
 // (GET /editions/{editionID})
-func (edition *Edition) GetEdition(ctx echo.Context, editionID openapi.EditionIDInPath) error {
+func (edition *Edition) GetEdition(ctx *echo.Context, editionID openapi.EditionIDInPath) error {
 	domainEdition, err := edition.editionService.GetEdition(ctx.Request().Context(), values.NewEditionIDFromUUID(editionID))
 	if errors.Is(err, service.ErrInvalidEditionID) {
 		return echo.NewHTTPError(http.StatusBadRequest, "invalid edition id")
@@ -176,7 +176,7 @@ func (edition *Edition) GetEdition(ctx echo.Context, editionID openapi.EditionID
 
 // エディション情報の変更
 // (PATCH /editions/{editionID})
-func (edition *Edition) PatchEdition(ctx echo.Context, editionID openapi.EditionIDInPath) error {
+func (edition *Edition) PatchEdition(ctx *echo.Context, editionID openapi.EditionIDInPath) error {
 	var req openapi.PatchEdition
 	err := ctx.Bind(&req)
 	if err != nil {
@@ -234,7 +234,7 @@ func (edition *Edition) PatchEdition(ctx echo.Context, editionID openapi.Edition
 
 // エディションに紐づくゲームの一覧の取得
 // (GET /editions/{editionID}/games)
-func (edition *Edition) GetEditionGames(ctx echo.Context, editionID openapi.EditionIDInPath) error {
+func (edition *Edition) GetEditionGames(ctx *echo.Context, editionID openapi.EditionIDInPath) error {
 	gameVersions, err := edition.editionService.GetEditionGameVersions(ctx.Request().Context(), values.NewEditionIDFromUUID(editionID))
 	if errors.Is(err, service.ErrInvalidEditionID) {
 		return echo.NewHTTPError(http.StatusBadRequest, "invalid edition id")
@@ -299,7 +299,7 @@ func (edition *Edition) GetEditionGames(ctx echo.Context, editionID openapi.Edit
 
 // エディションのゲームの変更
 // (PATCH /editions/{editionID}/games)
-func (edition *Edition) PatchEditionGame(c echo.Context, editionID openapi.EditionIDInPath) error {
+func (edition *Edition) PatchEditionGame(c *echo.Context, editionID openapi.EditionIDInPath) error {
 	var req openapi.PatchEditionGameRequest
 	err := c.Bind(&req)
 	if err != nil {

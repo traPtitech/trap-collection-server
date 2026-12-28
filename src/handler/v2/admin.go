@@ -6,7 +6,7 @@ import (
 	"net/http"
 
 	"github.com/google/uuid"
-	"github.com/labstack/echo/v4"
+	"github.com/labstack/echo/v5"
 	"github.com/traPtitech/trap-collection-server/src/domain/values"
 	"github.com/traPtitech/trap-collection-server/src/handler/v2/openapi"
 	"github.com/traPtitech/trap-collection-server/src/service"
@@ -26,7 +26,7 @@ func NewAdmin(adminService service.AdminAuthV2, session *Session) *Admin {
 
 // traPの管理者一覧取得
 // (GET /admins)
-func (a *Admin) GetAdmins(ctx echo.Context) error {
+func (a *Admin) GetAdmins(ctx *echo.Context) error {
 	session, err := a.session.get(ctx)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusUnauthorized, "no session")
@@ -55,7 +55,7 @@ func (a *Admin) GetAdmins(ctx echo.Context) error {
 
 // traP Collection全体の管理者追加
 // (POST /admins)
-func (a *Admin) PostAdmin(ctx echo.Context) error {
+func (a *Admin) PostAdmin(ctx *echo.Context) error {
 	session, err := a.session.get(ctx)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusUnauthorized, "no session")
@@ -97,7 +97,7 @@ func (a *Admin) PostAdmin(ctx echo.Context) error {
 
 // traP Collection全体の管理者削除
 // (DELETE /admins/{userID})
-func (a *Admin) DeleteAdmin(ctx echo.Context, userID openapi.UserIDInPath) error {
+func (a *Admin) DeleteAdmin(ctx *echo.Context, userID openapi.UserIDInPath) error {
 	session, err := a.session.get(ctx)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusUnauthorized, "no session")

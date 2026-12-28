@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"log/slog"
 
-	"github.com/labstack/echo-contrib/prometheus"
-	"github.com/labstack/echo/v4"
-	"github.com/labstack/echo/v4/middleware"
+	"github.com/labstack/echo-contrib/v5/echoprometheus"
+	"github.com/labstack/echo/v5"
+	"github.com/labstack/echo/v5/middleware"
 
 	// v1 "github.com/prometheus/client_golang/api/prometheus/v1"
 	"github.com/traPtitech/trap-collection-server/src/config"
@@ -44,7 +44,7 @@ func (api *API) Start() error {
 	e := echo.New()
 	e.Use(middleware.Recover())
 	e.Use(middleware.RequestLoggerWithConfig(middleware.RequestLoggerConfig{
-		Skipper: func(c echo.Context) bool {
+		Skipper: func(c *echo.Context) bool {
 			return c.Request().URL.Path == metricsPath
 		},
 		LogStatus:   true,
@@ -52,7 +52,7 @@ func (api *API) Start() error {
 		LogMethod:   true,
 		LogLatency:  true,
 		LogRemoteIP: true,
-		LogValuesFunc: func(_ echo.Context, v middleware.RequestLoggerValues) error {
+		LogValuesFunc: func(_ *echo.Context, v middleware.RequestLoggerValues) error {
 			slog.Info("request",
 				slog.String("method", v.Method),
 				slog.String("uri", v.URI),
@@ -64,9 +64,8 @@ func (api *API) Start() error {
 		},
 	}))
 
-	p := prometheus.NewPrometheus("echo", nil)
-	p.MetricsPath = metricsPath
-	p.Use(e)
+	e.Use(echoprometheus.NewMiddleware("echo"))
+	e.GET(metricsPath, echoprometheus.NewHandler())
 
 	api.session.Use(e)
 

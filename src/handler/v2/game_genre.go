@@ -6,7 +6,7 @@ import (
 	"net/http"
 
 	"github.com/google/uuid"
-	"github.com/labstack/echo/v4"
+	"github.com/labstack/echo/v5"
 	"github.com/traPtitech/trap-collection-server/src/domain/values"
 	"github.com/traPtitech/trap-collection-server/src/handler/v2/openapi"
 	"github.com/traPtitech/trap-collection-server/src/service"
@@ -28,7 +28,7 @@ func NewGameGenre(gameGenreService service.GameGenre, game service.GameV2, sessi
 
 // ジャンルの削除
 // (DELETE /genres/{gameGenreID})
-func (gameGenre *GameGenre) DeleteGameGenre(c echo.Context, gameGenreID openapi.GameGenreIDInPath) error {
+func (gameGenre *GameGenre) DeleteGameGenre(c *echo.Context, gameGenreID openapi.GameGenreIDInPath) error {
 	err := gameGenre.gameGenreService.DeleteGameGenre(c.Request().Context(), values.GameGenreIDFromUUID(gameGenreID))
 	if errors.Is(err, service.ErrNoGameGenre) {
 		return echo.NewHTTPError(http.StatusNotFound, "invalid game genre ID")
@@ -43,7 +43,7 @@ func (gameGenre *GameGenre) DeleteGameGenre(c echo.Context, gameGenreID openapi.
 
 // 全てのジャンルの取得
 // (GET /genres)
-func (gameGenre *GameGenre) GetGameGenres(ctx echo.Context) error {
+func (gameGenre *GameGenre) GetGameGenres(ctx *echo.Context) error {
 	session, err := gameGenre.session.get(ctx)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusInternalServerError, "failed to get session")
@@ -74,7 +74,7 @@ func (gameGenre *GameGenre) GetGameGenres(ctx echo.Context) error {
 
 // ゲームのジャンル編集
 // (PUT /games/{gameID}/genres)
-func (gameGenre *GameGenre) PutGameGenres(c echo.Context, gameID openapi.GameIDInPath) error {
+func (gameGenre *GameGenre) PutGameGenres(c *echo.Context, gameID openapi.GameIDInPath) error {
 	session, err := gameGenre.session.get(c)
 	if err != nil {
 		log.Printf("error: failed to get session: %v\n", err)
@@ -171,7 +171,7 @@ func (gameGenre *GameGenre) PutGameGenres(c echo.Context, gameID openapi.GameIDI
 
 // ジャンル情報の変更
 // (PATCH /genres/{gameGenreID})
-func (gameGenre *GameGenre) PatchGameGenre(c echo.Context, gameGenreID openapi.GameGenreIDInPath) error {
+func (gameGenre *GameGenre) PatchGameGenre(c *echo.Context, gameGenreID openapi.GameGenreIDInPath) error {
 	var reqBody openapi.PatchGameGenreJSONRequestBody
 	if err := c.Bind(&reqBody); err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, "invalid request body")

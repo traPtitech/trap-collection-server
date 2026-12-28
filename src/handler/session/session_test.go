@@ -6,14 +6,14 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/labstack/echo/v4"
+	"github.com/labstack/echo/v5"
 	"github.com/stretchr/testify/assert"
 	"github.com/traPtitech/trap-collection-server/src/config/mock"
 	"go.uber.org/mock/gomock"
 )
 
 // テスト用のレスポンスのSet-CookieヘッダーをCookieヘッダーに移す関数
-func SetCookieHeader(c echo.Context) {
+func SetCookieHeader(c *echo.Context) {
 	cookie := c.Response().Header().Get("Set-Cookie")
 	c.Response().Header().Del("Set-Cookie")
 	c.Request().Header.Set("Cookie", cookie)

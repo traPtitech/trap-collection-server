@@ -6,7 +6,7 @@ import (
 	"net/http"
 
 	"github.com/google/uuid"
-	"github.com/labstack/echo/v4"
+	"github.com/labstack/echo/v5"
 	"github.com/traPtitech/trap-collection-server/src/domain/values"
 	"github.com/traPtitech/trap-collection-server/src/handler/v2/openapi"
 	"github.com/traPtitech/trap-collection-server/src/service"
@@ -26,7 +26,7 @@ func NewGameRole(gameRoleService service.GameRoleV2, gameService service.GameV2,
 	}
 }
 
-func (gameRole *GameRole) PatchGameRole(ctx echo.Context, gameID openapi.GameIDInPath) error {
+func (gameRole *GameRole) PatchGameRole(ctx *echo.Context, gameID openapi.GameIDInPath) error {
 	session, err := gameRole.session.get(ctx)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusUnauthorized, "no session")
@@ -120,7 +120,7 @@ func (gameRole *GameRole) PatchGameRole(ctx echo.Context, gameID openapi.GameIDI
 
 // ゲームの管理権限の削除
 // (DELETE /games/{gameID}/roles/{userID})
-func (gameRole *GameRole) DeleteGameRole(ctx echo.Context, gameID openapi.GameIDInPath, userID openapi.UserIDInPath) error {
+func (gameRole *GameRole) DeleteGameRole(ctx *echo.Context, gameID openapi.GameIDInPath, userID openapi.UserIDInPath) error {
 	session, err := gameRole.session.get(ctx)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusUnauthorized, "no session")

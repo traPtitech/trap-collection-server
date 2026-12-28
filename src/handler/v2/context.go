@@ -1,7 +1,7 @@
 package v2
 
 import (
-	"github.com/labstack/echo/v4"
+	"github.com/labstack/echo/v5"
 	"github.com/traPtitech/trap-collection-server/src/domain"
 )
 
@@ -16,11 +16,11 @@ func NewContext() *Context {
 	return &Context{}
 }
 
-func (context *Context) SetProductKey(c echo.Context, productKey *domain.LauncherUser) {
+func (context *Context) SetProductKey(c *echo.Context, productKey *domain.LauncherUser) {
 	c.Set(productKeyContextKey, productKey)
 }
 
-func (context *Context) GetProductKey(c echo.Context) (*domain.LauncherUser, error) {
+func (context *Context) GetProductKey(c *echo.Context) (*domain.LauncherUser, error) {
 	productKey, ok := c.Get(productKeyContextKey).(*domain.LauncherUser)
 	if !ok || productKey == nil {
 		return nil, ErrNoValue
@@ -29,11 +29,11 @@ func (context *Context) GetProductKey(c echo.Context) (*domain.LauncherUser, err
 	return productKey, nil
 }
 
-func (context *Context) SetEdition(c echo.Context, edition *domain.Edition) {
+func (context *Context) SetEdition(c *echo.Context, edition *domain.Edition) {
 	c.Set(editionContextKey, edition)
 }
 
-func (context *Context) GetEdition(c echo.Context) (*domain.Edition, error) {
+func (context *Context) GetEdition(c *echo.Context) (*domain.Edition, error) {
 	edition, ok := c.Get(editionContextKey).(*domain.Edition)
 	if !ok || edition == nil {
 		return nil, ErrNoValue

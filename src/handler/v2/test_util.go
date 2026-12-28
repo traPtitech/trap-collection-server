@@ -10,14 +10,14 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"github.com/labstack/echo/v4"
+	"github.com/labstack/echo/v5"
 	"github.com/stretchr/testify/require"
 	"github.com/traPtitech/trap-collection-server/src/domain"
 )
 
 // setupTestRequestは、テスト用にEchoのContextを用意する。
 // bodyOptがnilならば、リクエストボディは空になる。
-func setupTestRequest(t *testing.T, method, path string, bodyOpt bodyOpt, opts ...echoContextOpt) (echo.Context, *http.Request, *httptest.ResponseRecorder) {
+func setupTestRequest(t *testing.T, method, path string, bodyOpt bodyOpt, opts ...echoContextOpt) (*echo.Context, *http.Request, *httptest.ResponseRecorder) {
 	t.Helper()
 
 	var body io.Reader
@@ -138,7 +138,7 @@ type sessionValue struct {
 
 // setTestSessionは、テスト用にCookieにセッションを設定する。
 // authSessionがnilでなければ、OIDCセッションのアクセストークンと有効期限をセッションに保存する。
-func setTestSession(t *testing.T, c echo.Context, req *http.Request, rec *httptest.ResponseRecorder,
+func setTestSession(t *testing.T, c *echo.Context, req *http.Request, rec *httptest.ResponseRecorder,
 	session *Session, authSession *domain.OIDCSession, sessionValues ...sessionValue) {
 	t.Helper()
 

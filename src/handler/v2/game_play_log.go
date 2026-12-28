@@ -7,7 +7,7 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/labstack/echo/v4"
+	"github.com/labstack/echo/v5"
 	"github.com/traPtitech/trap-collection-server/src/domain/values"
 	"github.com/traPtitech/trap-collection-server/src/handler/v2/openapi"
 	"github.com/traPtitech/trap-collection-server/src/service"
@@ -25,7 +25,7 @@ func NewGamePlayLog(gamePlayLogService service.GamePlayLogV2) *GamePlayLog {
 
 // ゲーム起動ログの記録
 // (POST /editions/{editionID}/games/{gameID}/plays/start)
-func (gpl *GamePlayLog) PostGamePlayLogStart(c echo.Context, editionIDPath openapi.EditionIDInPath, gameIDPath openapi.GameIDInPath) error {
+func (gpl *GamePlayLog) PostGamePlayLogStart(c *echo.Context, editionIDPath openapi.EditionIDInPath, gameIDPath openapi.GameIDInPath) error {
 	ctx := c.Request().Context()
 	var body openapi.PostGamePlayLogStartJSONRequestBody
 	if err := c.Bind(&body); err != nil {
@@ -60,7 +60,7 @@ func (gpl *GamePlayLog) PostGamePlayLogStart(c echo.Context, editionIDPath opena
 
 // ゲーム終了ログの記録
 // (PATCH /editions/{editionID}/games/{gameID}/plays/{playLogID}/end)
-func (gpl *GamePlayLog) PatchGamePlayLogEnd(c echo.Context, editionIDPath openapi.EditionIDInPath, gameIDPath openapi.GameIDInPath, playLogIDPath openapi.PlayLogIDInPath) error {
+func (gpl *GamePlayLog) PatchGamePlayLogEnd(c *echo.Context, editionIDPath openapi.EditionIDInPath, gameIDPath openapi.GameIDInPath, playLogIDPath openapi.PlayLogIDInPath) error {
 	ctx := c.Request().Context()
 	var body openapi.PatchGamePlayLogEndJSONRequestBody
 	if err := c.Bind(&body); err != nil {
@@ -92,7 +92,7 @@ func (gpl *GamePlayLog) PatchGamePlayLogEnd(c echo.Context, editionIDPath openap
 
 // ゲームプレイ統計の取得
 // (GET /games/{gameID}/play-stats)
-func (gpl *GamePlayLog) GetGamePlayStats(c echo.Context, gameIDPath openapi.GameIDInPath, params openapi.GetGamePlayStatsParams) error {
+func (gpl *GamePlayLog) GetGamePlayStats(c *echo.Context, gameIDPath openapi.GameIDInPath, params openapi.GetGamePlayStatsParams) error {
 	ctx := c.Request().Context()
 
 	gameID := values.NewGameIDFromUUID(gameIDPath)
@@ -152,7 +152,7 @@ func (gpl *GamePlayLog) GetGamePlayStats(c echo.Context, gameIDPath openapi.Game
 
 // エディションプレイ統計の取得
 // (GET /editions/{editionID}/play-stats)
-func (gpl *GamePlayLog) GetEditionPlayStats(c echo.Context, editionIDPath openapi.EditionIDInPath, params openapi.GetEditionPlayStatsParams) error {
+func (gpl *GamePlayLog) GetEditionPlayStats(c *echo.Context, editionIDPath openapi.EditionIDInPath, params openapi.GetEditionPlayStatsParams) error {
 	ctx := c.Request().Context()
 
 	editionID := values.NewEditionIDFromUUID(editionIDPath)
@@ -212,7 +212,7 @@ func (gpl *GamePlayLog) GetEditionPlayStats(c echo.Context, editionIDPath openap
 	return c.JSON(http.StatusOK, res)
 }
 
-func (gpl *GamePlayLog) DeleteGamePlayLog(c echo.Context, editionIDPath openapi.EditionIDInPath, gameIDPath openapi.GameIDInPath, playLogIDPath openapi.PlayLogIDInPath) error {
+func (gpl *GamePlayLog) DeleteGamePlayLog(c *echo.Context, editionIDPath openapi.EditionIDInPath, gameIDPath openapi.GameIDInPath, playLogIDPath openapi.PlayLogIDInPath) error {
 	editionID := values.NewEditionIDFromUUID(editionIDPath)
 	gameID := values.NewGameIDFromUUID(gameIDPath)
 	playLogID := values.GamePlayLogIDFromUUID(playLogIDPath)

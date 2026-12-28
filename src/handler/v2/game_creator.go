@@ -5,7 +5,7 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/labstack/echo/v4"
+	"github.com/labstack/echo/v5"
 	"github.com/traPtitech/trap-collection-server/src/domain/values"
 	"github.com/traPtitech/trap-collection-server/src/handler/v2/openapi"
 	"github.com/traPtitech/trap-collection-server/src/service"
@@ -23,7 +23,7 @@ func NewGameCreator(gameCreatorService service.GameCreator) *GameCreator {
 
 // ゲームクリエイターのジョブ一覧の取得
 // (GET /games/{gameID}/creators/jobs)
-func (gc *GameCreator) GetGameCreatorJobs(c echo.Context, gameID openapi.GameIDInPath) error {
+func (gc *GameCreator) GetGameCreatorJobs(c *echo.Context, gameID openapi.GameIDInPath) error {
 	presentJobs, customJobs, err := gc.gameCreatorService.GetGameCreatorJobs(
 		c.Request().Context(),
 		values.NewGameIDFromUUID(gameID),
@@ -57,7 +57,7 @@ func (gc *GameCreator) GetGameCreatorJobs(c echo.Context, gameID openapi.GameIDI
 
 // ゲームクリエイター一覧の取得
 // (GET /games/{gameID}/creators)
-func (gc *GameCreator) GetGameCreators(c echo.Context, gameID openapi.GameIDInPath) error {
+func (gc *GameCreator) GetGameCreators(c *echo.Context, gameID openapi.GameIDInPath) error {
 	gameCreators, err := gc.gameCreatorService.GetGameCreators(
 		c.Request().Context(),
 		values.NewGameIDFromUUID(gameID),
@@ -101,24 +101,24 @@ func (gc *GameCreator) GetGameCreators(c echo.Context, gameID openapi.GameIDInPa
 
 // ゲームクリエイターの作成
 // (POST /games/{gameID}/creators)
-func (gc *GameCreator) PostGameCreator(c echo.Context, _ openapi.GameIDInPath) error {
+func (gc *GameCreator) PostGameCreator(c *echo.Context, _ openapi.GameIDInPath) error {
 	return c.NoContent(http.StatusNotImplemented)
 }
 
 // ゲームクリエイターの削除
 // (DELETE /games/{gameID}/creators/{creatorID})
-func (gc *GameCreator) DeleteGameCreator(c echo.Context, _ openapi.GameIDInPath, _ openapi.CreatorIDInPath) error {
+func (gc *GameCreator) DeleteGameCreator(c *echo.Context, _ openapi.GameIDInPath, _ openapi.CreatorIDInPath) error {
 	return c.NoContent(http.StatusNotImplemented)
 }
 
 // ゲームクリエイターのjob更新
 // (PUT /games/{gameID}/creators/{creatorID}/jobs)
-func (gc *GameCreator) PutGameCreatorJobs(c echo.Context, _ openapi.GameIDInPath, _ openapi.CreatorIDInPath) error {
+func (gc *GameCreator) PutGameCreatorJobs(c *echo.Context, _ openapi.GameIDInPath, _ openapi.CreatorIDInPath) error {
 	return c.NoContent(http.StatusNotImplemented)
 }
 
 // ゲームクリエイターのカスタムジョブ作成
 // (POST /games/{gameID}/creators/custom-jobs)
-func (gc *GameCreator) PostGameCreatorCustomJob(c echo.Context, _ openapi.GameIDInPath) error {
+func (gc *GameCreator) PostGameCreatorCustomJob(c *echo.Context, _ openapi.GameIDInPath) error {
 	return c.NoContent(http.StatusNotImplemented)
 }

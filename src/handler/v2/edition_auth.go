@@ -8,7 +8,7 @@ import (
 	"net/url"
 
 	"github.com/google/uuid"
-	"github.com/labstack/echo/v4"
+	"github.com/labstack/echo/v5"
 	"github.com/traPtitech/trap-collection-server/pkg/option"
 	"github.com/traPtitech/trap-collection-server/src/domain"
 	"github.com/traPtitech/trap-collection-server/src/domain/values"
@@ -30,7 +30,7 @@ func NewEditionAuth(context *Context, editionAuth service.EditionAuth) *EditionA
 
 // プロダクトキーの一覧の取得
 // (GET /editions/{editionID}/keys)
-func (editionAuth *EditionAuth) GetProductKeys(c echo.Context, editionID openapi.EditionIDInPath, params openapi.GetProductKeysParams) error {
+func (editionAuth *EditionAuth) GetProductKeys(c *echo.Context, editionID openapi.EditionIDInPath, params openapi.GetProductKeysParams) error {
 	var status option.Option[values.LauncherUserStatus]
 	if params.Status != nil {
 		switch *params.Status {
@@ -84,7 +84,7 @@ func (editionAuth *EditionAuth) GetProductKeys(c echo.Context, editionID openapi
 
 // プロダクトキーの生成
 // (POST /editions/{editionID}/keys)
-func (editionAuth *EditionAuth) PostProductKey(c echo.Context, editionID openapi.EditionIDInPath, params openapi.PostProductKeyParams) error {
+func (editionAuth *EditionAuth) PostProductKey(c *echo.Context, editionID openapi.EditionIDInPath, params openapi.PostProductKeyParams) error {
 	if params.Num < 0 {
 		return echo.NewHTTPError(http.StatusBadRequest, "invalid key num")
 	}
@@ -120,7 +120,7 @@ func (editionAuth *EditionAuth) PostProductKey(c echo.Context, editionID openapi
 
 // プロダクトキーの再有効化
 // (POST /editions/{editionID}/keys/{productKeyID}/activate)
-func (editionAuth *EditionAuth) PostActivateProductKey(c echo.Context, _ openapi.EditionIDInPath, productKeyID openapi.ProductKeyIDInPath) error {
+func (editionAuth *EditionAuth) PostActivateProductKey(c *echo.Context, _ openapi.EditionIDInPath, productKeyID openapi.ProductKeyIDInPath) error {
 	productKey, err := editionAuth.editionAuthService.ActivateProductKey(
 		c.Request().Context(),
 		values.NewLauncherUserIDFromUUID(productKeyID),
@@ -146,7 +146,7 @@ func (editionAuth *EditionAuth) PostActivateProductKey(c echo.Context, _ openapi
 
 // プロダクトキーの失効
 // (POST /editions/{editionID}/keys/{productKeyID}/revoke)
-func (editionAuth *EditionAuth) PostRevokeProductKey(c echo.Context, _ openapi.EditionIDInPath, productKeyID openapi.ProductKeyIDInPath) error {
+func (editionAuth *EditionAuth) PostRevokeProductKey(c *echo.Context, _ openapi.EditionIDInPath, productKeyID openapi.ProductKeyIDInPath) error {
 	productKey, err := editionAuth.editionAuthService.RevokeProductKey(
 		c.Request().Context(),
 		values.NewLauncherUserIDFromUUID(productKeyID),
@@ -172,7 +172,7 @@ func (editionAuth *EditionAuth) PostRevokeProductKey(c echo.Context, _ openapi.E
 
 // ランチャーの認可リクエスト
 // (POST /editions/authorize)
-func (editionAuth *EditionAuth) PostEditionAuthorize(c echo.Context) error {
+func (editionAuth *EditionAuth) PostEditionAuthorize(c *echo.Context) error {
 	log.Println("DEBUG: PostEditionAuthorize Request Content-Type", c.Request().Header.Get(echo.HeaderContentType))
 
 	var params openapi.EditionAuthorizeRequest
@@ -206,7 +206,7 @@ func (editionAuth *EditionAuth) PostEditionAuthorize(c echo.Context) error {
 
 // エディション情報の取得
 // (GET /editions/info)
-func (editionAuth *EditionAuth) GetEditionInfo(c echo.Context) error {
+func (editionAuth *EditionAuth) GetEditionInfo(c *echo.Context) error {
 	edition, err := editionAuth.context.GetEdition(c)
 	if err != nil {
 		log.Printf("error: failed to get edition: %v\n", err)

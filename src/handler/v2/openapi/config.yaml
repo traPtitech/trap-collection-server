@@ -1,5 +1,5 @@
 package: openapi
 generate:
-  echo-server: true
+  echo5-server: true
   models: true
   embedded-spec: true

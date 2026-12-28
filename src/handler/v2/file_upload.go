@@ -6,13 +6,13 @@ import (
 	"path"
 	"slices"
 
-	"github.com/labstack/echo/v4"
-	echomiddleware "github.com/oapi-codegen/echo-middleware"
+	"github.com/labstack/echo/v5"
+	echomiddleware "github.com/oapi-codegen/echo-v5-middleware"
 )
 
 // isFileUploadRequest はファイルをアップロードするエンドポイントならtrueを返す。
 // POST /api/v2/games/:gameID/{files,images,videos} へのリクエストが含まれる。
-func isFileUploadRequest(c echo.Context) bool {
+func isFileUploadRequest(c *echo.Context) bool {
 	if c.Request().Method != http.MethodPost {
 		return false
 	}
@@ -38,7 +38,7 @@ func isFileUploadRequest(c echo.Context) bool {
 // OapiRequestValidator は 内部の ValidateSecurityRequirements でリクエストボディを全部読んでいる。
 // そのため、画像・動画・ファイルのアップロード時にメモリ不足になる可能性がある。
 // POST /api/v2/games/:gameID/{files,images,videos} へのリクエストは、バリデーションをスキップする。
-func fileUploadSkipper(c echo.Context) bool {
+func fileUploadSkipper(c *echo.Context) bool {
 	return isFileUploadRequest(c)
 }
 
@@ -47,13 +47,13 @@ func fileUploadSkipper(c echo.Context) bool {
 //
 // IMPORTANT: [(*Checker).GameMaintainerAuthChecker] の第2引数が使われていないことに依存した実装になっている。
 func (checker *Checker) fileUploadAuthMiddleware(next echo.HandlerFunc) echo.HandlerFunc {
-	return func(c echo.Context) error {
+	return func(c *echo.Context) error {
 		if !isFileUploadRequest(c) {
 			return next(c)
 		}
 
-		// ref: [github.com/oapi-codegen/echo-middleware.GetEchoContext]
-		// ここで echo.Context を context.Context に詰め込んでおかないと、GameMaintainerAuthChecker 内で取得できない。
+		// ref: [echomiddleware.GetEchoContext]
+		// ここで *echo.Context を context.Context に詰め込んでおかないと、GameMaintainerAuthChecker 内で取得できない。
 		ctx := context.WithValue(c.Request().Context(), echomiddleware.EchoContextKey, c) //nolint:staticcheck
 
 		err := checker.GameMaintainerAuthChecker(ctx, nil)
