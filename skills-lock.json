@@ -1,10 +1,10 @@
 {
-  "version": 2,
   "skills": {
     "collection-unit-tests": {
+      "computedHash": "3e5b98fa7feb3dda89111d518699d65e203474453eae9a379c04cd24f44f330f",
       "source": "./skills",
-      "sourceType": "local",
-      "computedHash": "5f309f347711c60460410d541785d6039164ec2c049bf5764dcdc5338b4932a8"
+      "sourceType": "local"
     }
-  }
+  },
+  "version": 2
 }
