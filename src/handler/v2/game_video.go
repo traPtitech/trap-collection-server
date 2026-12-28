@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/labstack/echo/v4"
+	"github.com/labstack/echo/v5"
 	"github.com/mazrean/formstream"
 	echoform "github.com/mazrean/formstream/echo"
 	"github.com/traPtitech/trap-collection-server/src/domain"
@@ -42,7 +42,7 @@ func convertVideoType(value values.GameVideoType) (openapi.GameVideoMime, error)
 
 // ゲーム動画一覧の取得
 // (GET /games/{gameID}/videos)
-func (gameVideo *GameVideo) GetGameVideos(c echo.Context, gameID openapi.GameIDInPath) error {
+func (gameVideo *GameVideo) GetGameVideos(c *echo.Context, gameID openapi.GameIDInPath) error {
 	videos, err := gameVideo.gameVideoService.GetGameVideos(c.Request().Context(), values.NewGameIDFromUUID(gameID))
 	if errors.Is(err, service.ErrInvalidGameID) {
 		return echo.NewHTTPError(http.StatusNotFound, "invalid gameID")
@@ -73,7 +73,7 @@ func (gameVideo *GameVideo) GetGameVideos(c echo.Context, gameID openapi.GameIDI
 
 // ゲーム動画の作成
 // (POST /games/{gameID}/videos)
-func (gameVideo *GameVideo) PostGameVideo(c echo.Context, gameID openapi.GameIDInPath) error {
+func (gameVideo *GameVideo) PostGameVideo(c *echo.Context, gameID openapi.GameIDInPath) error {
 	parser, err := echoform.NewParser(c)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, "invalid request")
@@ -129,7 +129,7 @@ func (gameVideo *GameVideo) PostGameVideo(c echo.Context, gameID openapi.GameIDI
 
 // ゲーム動画のバイナリの取得
 // (GET /games/{gameID}/videos/{gameVideoID})
-func (gameVideo *GameVideo) GetGameVideo(c echo.Context, gameID openapi.GameIDInPath, gameVideoID openapi.GameVideoIDInPath) error {
+func (gameVideo *GameVideo) GetGameVideo(c *echo.Context, gameID openapi.GameIDInPath, gameVideoID openapi.GameVideoIDInPath) error {
 	tmpURL, err := gameVideo.gameVideoService.GetGameVideo(c.Request().Context(), values.NewGameIDFromUUID(gameID), values.NewGameVideoIDFromUUID(gameVideoID))
 	if errors.Is(err, service.ErrInvalidGameID) {
 		return echo.NewHTTPError(http.StatusNotFound, "invalid gameID")
@@ -147,7 +147,7 @@ func (gameVideo *GameVideo) GetGameVideo(c echo.Context, gameID openapi.GameIDIn
 
 // ゲーム動画のメタ情報の取得
 // (GET /games/{gameID}/videos/{gameVideoID}/meta)
-func (gameVideo *GameVideo) GetGameVideoMeta(ctx echo.Context, gameID openapi.GameIDInPath, gameVideoID openapi.GameVideoIDInPath) error {
+func (gameVideo *GameVideo) GetGameVideoMeta(ctx *echo.Context, gameID openapi.GameIDInPath, gameVideoID openapi.GameVideoIDInPath) error {
 	video, err := gameVideo.gameVideoService.GetGameVideoMeta(ctx.Request().Context(), values.NewGameIDFromUUID(gameID), values.NewGameVideoIDFromUUID(gameVideoID))
 	if errors.Is(err, service.ErrInvalidGameID) {
 		return echo.NewHTTPError(http.StatusNotFound, "invalid gameID")

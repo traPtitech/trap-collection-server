@@ -6,7 +6,7 @@ import (
 	"time"
 
 	"github.com/gorilla/sessions"
-	"github.com/labstack/echo/v4"
+	"github.com/labstack/echo/v5"
 	"github.com/traPtitech/trap-collection-server/src/domain"
 	"github.com/traPtitech/trap-collection-server/src/domain/values"
 	"github.com/traPtitech/trap-collection-server/src/handler/session"
@@ -32,7 +32,7 @@ func NewSession(session *session.Session) (*Session, error) {
 // session.Session.GetSessionを直接呼ばずにここでラップしておく
 //
 //nolint:unused
-func (s *Session) get(c echo.Context) (*sessions.Session, error) {
+func (s *Session) get(c *echo.Context) (*sessions.Session, error) {
 	return s.GetSession(c)
 }
 
@@ -42,7 +42,7 @@ func (s *Session) get(c echo.Context) (*sessions.Session, error) {
 // session.Session.Saveを直接呼ばずにここでラップしておく
 //
 //nolint:unused
-func (s *Session) save(c echo.Context, session *sessions.Session) error {
+func (s *Session) save(c *echo.Context, session *sessions.Session) error {
 	return s.Save(c, session)
 }
 

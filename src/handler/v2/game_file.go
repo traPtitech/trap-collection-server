@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/labstack/echo/v4"
+	"github.com/labstack/echo/v5"
 	"github.com/mazrean/formstream"
 	echoform "github.com/mazrean/formstream/echo"
 	"github.com/traPtitech/trap-collection-server/src/domain"
@@ -29,7 +29,7 @@ func NewGameFile(gameFileService service.GameFileV2) *GameFile {
 
 // ゲームファイル一覧の取得
 // (GET /games/{gameID}/files)
-func (gameFile GameFile) GetGameFiles(c echo.Context, gameID openapi.GameIDInPath) error {
+func (gameFile GameFile) GetGameFiles(c *echo.Context, gameID openapi.GameIDInPath) error {
 	files, err := gameFile.gameFileService.GetGameFiles(c.Request().Context(), values.NewGameIDFromUUID(gameID))
 	if errors.Is(err, service.ErrInvalidGameID) {
 		return echo.NewHTTPError(http.StatusNotFound, "invalid gameID")
@@ -68,7 +68,7 @@ func (gameFile GameFile) GetGameFiles(c echo.Context, gameID openapi.GameIDInPat
 
 // ゲームファイルの作成
 // (POST /games/{gameID}/files)
-func (gameFile GameFile) PostGameFile(c echo.Context, gameID openapi.GameIDInPath) error {
+func (gameFile GameFile) PostGameFile(c *echo.Context, gameID openapi.GameIDInPath) error {
 	parser, err := echoform.NewParser(c)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, "invalid request")
@@ -151,7 +151,7 @@ func (gameFile GameFile) PostGameFile(c echo.Context, gameID openapi.GameIDInPat
 
 // ゲームファイルのバイナリの取得
 // (GET /games/{gameID}/files/{gameFileID})
-func (gameFile GameFile) GetGameFile(c echo.Context, gameID openapi.GameIDInPath, gameFileID openapi.GameFileIDInPath) error {
+func (gameFile GameFile) GetGameFile(c *echo.Context, gameID openapi.GameIDInPath, gameFileID openapi.GameFileIDInPath) error {
 	tmpURL, err := gameFile.gameFileService.GetGameFile(c.Request().Context(), values.NewGameIDFromUUID(gameID), values.NewGameFileIDFromUUID(gameFileID))
 	if errors.Is(err, service.ErrInvalidGameID) {
 		return echo.NewHTTPError(http.StatusNotFound, "invalid gameID")
@@ -169,7 +169,7 @@ func (gameFile GameFile) GetGameFile(c echo.Context, gameID openapi.GameIDInPath
 
 // ゲームファイルのメタ情報の取得
 // (GET /games/{gameID}/files/{gameFileID}/meta)
-func (gameFile GameFile) GetGameFileMeta(ctx echo.Context, gameID openapi.GameIDInPath, gameFileID openapi.GameFileIDInPath) error {
+func (gameFile GameFile) GetGameFileMeta(ctx *echo.Context, gameID openapi.GameIDInPath, gameFileID openapi.GameFileIDInPath) error {
 	file, err := gameFile.gameFileService.GetGameFileMeta(ctx.Request().Context(), values.NewGameIDFromUUID(gameID), values.NewGameFileIDFromUUID(gameFileID))
 	if errors.Is(err, service.ErrInvalidGameID) {
 		return echo.NewHTTPError(http.StatusNotFound, "invalid gameID")

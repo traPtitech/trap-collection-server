@@ -7,7 +7,7 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/labstack/echo/v4"
+	"github.com/labstack/echo/v5"
 	"github.com/mazrean/formstream"
 	echoform "github.com/mazrean/formstream/echo"
 	"github.com/traPtitech/trap-collection-server/src/domain"
@@ -28,7 +28,7 @@ func NewGameImage(gameImageService service.GameImageV2) *GameImage {
 
 // ゲーム画像一覧の取得
 // (GET /games/{gameID}/images)
-func (gameImage *GameImage) GetGameImages(c echo.Context, gameID openapi.GameIDInPath) error {
+func (gameImage *GameImage) GetGameImages(c *echo.Context, gameID openapi.GameIDInPath) error {
 	images, err := gameImage.gameImageService.GetGameImages(c.Request().Context(), values.NewGameIDFromUUID(gameID))
 	if errors.Is(err, service.ErrInvalidGameID) {
 		return echo.NewHTTPError(http.StatusNotFound, "invalid gameID")
@@ -65,7 +65,7 @@ func (gameImage *GameImage) GetGameImages(c echo.Context, gameID openapi.GameIDI
 
 // ゲームファイルの作成
 // (POST /games/{gameID}/images)
-func (gameImage *GameImage) PostGameImage(c echo.Context, gameID openapi.GameIDInPath) error {
+func (gameImage *GameImage) PostGameImage(c *echo.Context, gameID openapi.GameIDInPath) error {
 	parser, err := echoform.NewParser(c)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusBadRequest, "invalid request")
@@ -127,7 +127,7 @@ func (gameImage *GameImage) PostGameImage(c echo.Context, gameID openapi.GameIDI
 
 // ゲーム画像のバイナリの取得
 // (GET /games/{gameID}/images/{gameImageID})
-func (gameImage *GameImage) GetGameImage(c echo.Context, gameID openapi.GameIDInPath, gameImageID openapi.GameImageIDInPath) error {
+func (gameImage *GameImage) GetGameImage(c *echo.Context, gameID openapi.GameIDInPath, gameImageID openapi.GameImageIDInPath) error {
 	tmpURL, err := gameImage.gameImageService.GetGameImage(c.Request().Context(), values.NewGameIDFromUUID(gameID), values.GameImageIDFromUUID(gameImageID))
 	if errors.Is(err, service.ErrInvalidGameID) {
 		return echo.NewHTTPError(http.StatusNotFound, "invalid gameID")
@@ -145,7 +145,7 @@ func (gameImage *GameImage) GetGameImage(c echo.Context, gameID openapi.GameIDIn
 
 // ゲーム画像のメタ情報の取得
 // (GET /games/{gameID}/images/{gameImageID}/meta)
-func (gameImage *GameImage) GetGameImageMeta(ctx echo.Context, gameID openapi.GameIDInPath, gameImageID openapi.GameImageIDInPath) error {
+func (gameImage *GameImage) GetGameImageMeta(ctx *echo.Context, gameID openapi.GameIDInPath, gameImageID openapi.GameImageIDInPath) error {
 	image, err := gameImage.gameImageService.GetGameImageMeta(ctx.Request().Context(), values.NewGameIDFromUUID(gameID), values.GameImageIDFromUUID(gameImageID))
 	if errors.Is(err, service.ErrInvalidGameID) {
 		return echo.NewHTTPError(http.StatusNotFound, "invalid gameID")

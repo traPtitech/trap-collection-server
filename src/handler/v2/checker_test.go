@@ -10,7 +10,7 @@ import (
 	oapiMiddleware "github.com/deepmap/oapi-codegen/pkg/middleware"
 	"github.com/getkin/kin-openapi/openapi3filter"
 	"github.com/google/uuid"
-	"github.com/labstack/echo/v4"
+	"github.com/labstack/echo/v5"
 	"github.com/stretchr/testify/assert"
 	mockConfig "github.com/traPtitech/trap-collection-server/src/config/mock"
 	"github.com/traPtitech/trap-collection-server/src/domain"
@@ -21,7 +21,7 @@ import (
 	"go.uber.org/mock/gomock"
 )
 
-func setEchoContext(ctx context.Context, c echo.Context) context.Context {
+func setEchoContext(ctx context.Context, c *echo.Context) context.Context {
 	// nolint:staticcheck
 	return context.WithValue(ctx, oapiMiddleware.EchoContextKey, c)
 }

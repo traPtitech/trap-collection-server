@@ -7,7 +7,7 @@ import (
 	"net/http"
 	"net/url"
 
-	"github.com/labstack/echo/v4"
+	"github.com/labstack/echo/v5"
 	"github.com/traPtitech/trap-collection-server/src/config"
 	"github.com/traPtitech/trap-collection-server/src/domain"
 	"github.com/traPtitech/trap-collection-server/src/domain/values"
@@ -36,7 +36,7 @@ func NewOAuth2(conf config.Handler, session *Session, oidcService service.OIDCV2
 
 // traQのOAuth 2.0のコールバック
 // (GET /oauth2/callback)
-func (oauth2 *OAuth2) GetCallback(c echo.Context, params openapi.GetCallbackParams) error {
+func (oauth2 *OAuth2) GetCallback(c *echo.Context, params openapi.GetCallbackParams) error {
 	code := values.NewOIDCAuthorizationCode(params.Code)
 
 	session, err := oauth2.session.get(c)
@@ -82,7 +82,7 @@ func (oauth2 *OAuth2) GetCallback(c echo.Context, params openapi.GetCallbackPara
 
 // OAuth 2.0のCode Verifierなどのセッションへの設定とtraQへのリダイレクト
 // (GET /oauth2/code)
-func (oauth2 *OAuth2) GetCode(c echo.Context) error {
+func (oauth2 *OAuth2) GetCode(c *echo.Context) error {
 	client, authState, err := oauth2.oidcService.GenerateAuthState(c.Request().Context())
 	if err != nil {
 		log.Printf("error: failed to generate code: %v\n", err)
@@ -133,7 +133,7 @@ func (oauth2 *OAuth2) GetCode(c echo.Context) error {
 
 // traP Collectionの管理画面からのログアウト
 // (POST /oauth2/logout)
-func (oauth2 *OAuth2) PostLogout(c echo.Context) error {
+func (oauth2 *OAuth2) PostLogout(c *echo.Context) error {
 	session, err := oauth2.session.get(c)
 	if err != nil {
 		log.Printf("error: failed to get session: %v\n", err)

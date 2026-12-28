@@ -17,7 +17,7 @@ import (
 	"time"
 
 	"github.com/getkin/kin-openapi/openapi3"
-	"github.com/labstack/echo/v4"
+	"github.com/labstack/echo/v5"
 	"github.com/oapi-codegen/runtime"
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
@@ -1788,208 +1788,208 @@ func (t *GetGamePlayStats200JSONResponseBody) UnmarshalJSON(b []byte) error {
 type ServerInterface interface {
 	// traPの管理者一覧取得
 	// (GET /admins)
-	GetAdmins(ctx echo.Context) error
+	GetAdmins(ctx *echo.Context) error
 	// traP Collection全体の管理者追加
 	// (POST /admins)
-	PostAdmin(ctx echo.Context) error
+	PostAdmin(ctx *echo.Context) error
 	// traP Collection全体の管理者削除
 	// (DELETE /admins/{userID})
-	DeleteAdmin(ctx echo.Context, userID UserIDInPath) error
+	DeleteAdmin(ctx *echo.Context, userID UserIDInPath) error
 	// エディション一覧の取得
 	// (GET /editions)
-	GetEditions(ctx echo.Context) error
+	GetEditions(ctx *echo.Context) error
 	// エディションの作成
 	// (POST /editions)
-	PostEdition(ctx echo.Context) error
+	PostEdition(ctx *echo.Context) error
 	// ランチャーの認可リクエスト
 	// (POST /editions/authorize)
-	PostEditionAuthorize(ctx echo.Context) error
+	PostEditionAuthorize(ctx *echo.Context) error
 	// エディション情報の取得
 	// (GET /editions/info)
-	GetEditionInfo(ctx echo.Context) error
+	GetEditionInfo(ctx *echo.Context) error
 	// エディションの削除
 	// (DELETE /editions/{editionID})
-	DeleteEdition(ctx echo.Context, editionID EditionIDInPath) error
+	DeleteEdition(ctx *echo.Context, editionID EditionIDInPath) error
 	// エディション情報の取得
 	// (GET /editions/{editionID})
-	GetEdition(ctx echo.Context, editionID EditionIDInPath) error
+	GetEdition(ctx *echo.Context, editionID EditionIDInPath) error
 	// エディション情報の変更
 	// (PATCH /editions/{editionID})
-	PatchEdition(ctx echo.Context, editionID EditionIDInPath) error
+	PatchEdition(ctx *echo.Context, editionID EditionIDInPath) error
 	// エディションに紐づくゲームの一覧の取得
 	// (GET /editions/{editionID}/games)
-	GetEditionGames(ctx echo.Context, editionID EditionIDInPath) error
+	GetEditionGames(ctx *echo.Context, editionID EditionIDInPath) error
 	// エディションのゲームの変更
 	// (PATCH /editions/{editionID}/games)
-	PatchEditionGame(ctx echo.Context, editionID EditionIDInPath) error
+	PatchEditionGame(ctx *echo.Context, editionID EditionIDInPath) error
 	// ゲーム起動ログの記録
 	// (POST /editions/{editionID}/games/{gameID}/plays/start)
-	PostGamePlayLogStart(ctx echo.Context, editionID EditionIDInPath, gameID GameIDInPath) error
+	PostGamePlayLogStart(ctx *echo.Context, editionID EditionIDInPath, gameID GameIDInPath) error
 
 	// (DELETE /editions/{editionID}/games/{gameID}/plays/{playLogID})
-	DeleteGamePlayLog(ctx echo.Context, editionID EditionIDInPath, gameID GameIDInPath, playLogID PlayLogIDInPath) error
+	DeleteGamePlayLog(ctx *echo.Context, editionID EditionIDInPath, gameID GameIDInPath, playLogID PlayLogIDInPath) error
 	// ゲーム終了ログの記録
 	// (PATCH /editions/{editionID}/games/{gameID}/plays/{playLogID}/end)
-	PatchGamePlayLogEnd(ctx echo.Context, editionID EditionIDInPath, gameID GameIDInPath, playLogID PlayLogIDInPath) error
+	PatchGamePlayLogEnd(ctx *echo.Context, editionID EditionIDInPath, gameID GameIDInPath, playLogID PlayLogIDInPath) error
 	// プロダクトキーの一覧の取得
 	// (GET /editions/{editionID}/keys)
-	GetProductKeys(ctx echo.Context, editionID EditionIDInPath, params GetProductKeysParams) error
+	GetProductKeys(ctx *echo.Context, editionID EditionIDInPath, params GetProductKeysParams) error
 	// プロダクトキーの生成
 	// (POST /editions/{editionID}/keys)
-	PostProductKey(ctx echo.Context, editionID EditionIDInPath, params PostProductKeyParams) error
+	PostProductKey(ctx *echo.Context, editionID EditionIDInPath, params PostProductKeyParams) error
 	// プロダクトキーの再有効化
 	// (POST /editions/{editionID}/keys/{productKeyID}/activate)
-	PostActivateProductKey(ctx echo.Context, editionID EditionIDInPath, productKeyID ProductKeyIDInPath) error
+	PostActivateProductKey(ctx *echo.Context, editionID EditionIDInPath, productKeyID ProductKeyIDInPath) error
 	// プロダクトキーの失効
 	// (POST /editions/{editionID}/keys/{productKeyID}/revoke)
-	PostRevokeProductKey(ctx echo.Context, editionID EditionIDInPath, productKeyID ProductKeyIDInPath) error
+	PostRevokeProductKey(ctx *echo.Context, editionID EditionIDInPath, productKeyID ProductKeyIDInPath) error
 	// エディションのプレイ統計取得
 	// (GET /editions/{editionID}/play-stats)
-	GetEditionPlayStats(ctx echo.Context, editionID EditionIDInPath, params GetEditionPlayStatsParams) error
+	GetEditionPlayStats(ctx *echo.Context, editionID EditionIDInPath, params GetEditionPlayStatsParams) error
 	// ゲーム一覧の取得
 	// (GET /games)
-	GetGames(ctx echo.Context, params GetGamesParams) error
+	GetGames(ctx *echo.Context, params GetGamesParams) error
 	// ゲームの追加
 	// (POST /games)
-	PostGame(ctx echo.Context) error
+	PostGame(ctx *echo.Context) error
 	// ゲームの削除
 	// (DELETE /games/{gameID})
-	DeleteGame(ctx echo.Context, gameID GameIDInPath) error
+	DeleteGame(ctx *echo.Context, gameID GameIDInPath) error
 	// ゲーム情報の取得
 	// (GET /games/{gameID})
-	GetGame(ctx echo.Context, gameID GameIDInPath) error
+	GetGame(ctx *echo.Context, gameID GameIDInPath) error
 	// ゲームの情報の変更
 	// (PATCH /games/{gameID})
-	PatchGame(ctx echo.Context, gameID GameIDInPath) error
+	PatchGame(ctx *echo.Context, gameID GameIDInPath) error
 	// ゲームクリエイター一覧の取得
 	// (GET /games/{gameID}/creators)
-	GetGameCreators(ctx echo.Context, gameID GameIDInPath) error
+	GetGameCreators(ctx *echo.Context, gameID GameIDInPath) error
 	// ゲームクリエイターの追加
 	// (POST /games/{gameID}/creators)
-	PostGameCreator(ctx echo.Context, gameID GameIDInPath) error
+	PostGameCreator(ctx *echo.Context, gameID GameIDInPath) error
 	// ゲームクリエイターのカスタムジョブの作成
 	// (POST /games/{gameID}/creators/custom-jobs)
-	PostGameCreatorCustomJob(ctx echo.Context, gameID GameIDInPath) error
+	PostGameCreatorCustomJob(ctx *echo.Context, gameID GameIDInPath) error
 	// ゲームクリエイターのジョブ一覧の取得
 	// (GET /games/{gameID}/creators/jobs)
-	GetGameCreatorJobs(ctx echo.Context, gameID GameIDInPath) error
+	GetGameCreatorJobs(ctx *echo.Context, gameID GameIDInPath) error
 	// ゲームクリエイターの削除
 	// (DELETE /games/{gameID}/creators/{creatorID})
-	DeleteGameCreator(ctx echo.Context, gameID GameIDInPath, creatorID CreatorIDInPath) error
+	DeleteGameCreator(ctx *echo.Context, gameID GameIDInPath, creatorID CreatorIDInPath) error
 	// ゲームクリエイターのジョブの更新
 	// (PUT /games/{gameID}/creators/{creatorID}/jobs)
-	PutGameCreatorJobs(ctx echo.Context, gameID GameIDInPath, creatorID CreatorIDInPath) error
+	PutGameCreatorJobs(ctx *echo.Context, gameID GameIDInPath, creatorID CreatorIDInPath) error
 	// フィードバック設定の取得
 	// (GET /games/{gameID}/feedback-config)
-	GetFeedbackConfig(ctx echo.Context, gameID GameIDInPath) error
+	GetFeedbackConfig(ctx *echo.Context, gameID GameIDInPath) error
 	// フィードバック設定の更新
 	// (PATCH /games/{gameID}/feedback-config)
-	PatchFeedbackConfig(ctx echo.Context, gameID GameIDInPath) error
+	PatchFeedbackConfig(ctx *echo.Context, gameID GameIDInPath) error
 	// フィードバック質問一覧の取得
 	// (GET /games/{gameID}/feedback-questions)
-	GetFeedbackQuestions(ctx echo.Context, gameID GameIDInPath) error
+	GetFeedbackQuestions(ctx *echo.Context, gameID GameIDInPath) error
 	// フィードバック質問の一括設定
 	// (PUT /games/{gameID}/feedback-questions)
-	PutFeedbackQuestions(ctx echo.Context, gameID GameIDInPath) error
+	PutFeedbackQuestions(ctx *echo.Context, gameID GameIDInPath) error
 	// ゲームのフィードバック一覧取得
 	// (GET /games/{gameID}/feedbacks)
-	GetGameFeedbacks(ctx echo.Context, gameID GameIDInPath, params GetGameFeedbacksParams) error
+	GetGameFeedbacks(ctx *echo.Context, gameID GameIDInPath, params GetGameFeedbacksParams) error
 	// ゲームフィードバックの送信
 	// (POST /games/{gameID}/feedbacks)
-	PostGameFeedback(ctx echo.Context, gameID GameIDInPath) error
+	PostGameFeedback(ctx *echo.Context, gameID GameIDInPath) error
 	// ゲームファイル一覧の取得
 	// (GET /games/{gameID}/files)
-	GetGameFiles(ctx echo.Context, gameID GameIDInPath) error
+	GetGameFiles(ctx *echo.Context, gameID GameIDInPath) error
 	// ゲームファイルの作成
 	// (POST /games/{gameID}/files)
-	PostGameFile(ctx echo.Context, gameID GameIDInPath) error
+	PostGameFile(ctx *echo.Context, gameID GameIDInPath) error
 	// ゲームファイルのバイナリの取得
 	// (GET /games/{gameID}/files/{gameFileID})
-	GetGameFile(ctx echo.Context, gameID GameIDInPath, gameFileID GameFileIDInPath) error
+	GetGameFile(ctx *echo.Context, gameID GameIDInPath, gameFileID GameFileIDInPath) error
 	// ゲームファイルのメタ情報の取得
 	// (GET /games/{gameID}/files/{gameFileID}/meta)
-	GetGameFileMeta(ctx echo.Context, gameID GameIDInPath, gameFileID GameFileIDInPath) error
+	GetGameFileMeta(ctx *echo.Context, gameID GameIDInPath, gameFileID GameFileIDInPath) error
 	// ゲームのジャンル編集
 	// (PUT /games/{gameID}/genres)
-	PutGameGenres(ctx echo.Context, gameID GameIDInPath) error
+	PutGameGenres(ctx *echo.Context, gameID GameIDInPath) error
 	// ゲーム画像一覧の取得
 	// (GET /games/{gameID}/images)
-	GetGameImages(ctx echo.Context, gameID GameIDInPath) error
+	GetGameImages(ctx *echo.Context, gameID GameIDInPath) error
 	// ゲーム画像の作成
 	// (POST /games/{gameID}/images)
-	PostGameImage(ctx echo.Context, gameID GameIDInPath) error
+	PostGameImage(ctx *echo.Context, gameID GameIDInPath) error
 	// ゲーム画像のバイナリの取得
 	// (GET /games/{gameID}/images/{gameImageID})
-	GetGameImage(ctx echo.Context, gameID GameIDInPath, gameImageID GameImageIDInPath) error
+	GetGameImage(ctx *echo.Context, gameID GameIDInPath, gameImageID GameImageIDInPath) error
 	// ゲーム画像のメタ情報の取得
 	// (GET /games/{gameID}/images/{gameImageID}/meta)
-	GetGameImageMeta(ctx echo.Context, gameID GameIDInPath, gameImageID GameImageIDInPath) error
+	GetGameImageMeta(ctx *echo.Context, gameID GameIDInPath, gameImageID GameImageIDInPath) error
 	// ゲームのプレイ統計取得
 	// (GET /games/{gameID}/play-stats)
-	GetGamePlayStats(ctx echo.Context, gameID GameIDInPath, params GetGamePlayStatsParams) error
+	GetGamePlayStats(ctx *echo.Context, gameID GameIDInPath, params GetGamePlayStatsParams) error
 	// ゲームの管理権限の変更
 	// (PATCH /games/{gameID}/roles)
-	PatchGameRole(ctx echo.Context, gameID GameIDInPath) error
+	PatchGameRole(ctx *echo.Context, gameID GameIDInPath) error
 	// ゲームの管理権限の削除
 	// (DELETE /games/{gameID}/roles/{userID})
-	DeleteGameRole(ctx echo.Context, gameID GameIDInPath, userID UserIDInPath) error
+	DeleteGameRole(ctx *echo.Context, gameID GameIDInPath, userID UserIDInPath) error
 	// ゲームバージョン一覧の取得
 	// (GET /games/{gameID}/versions)
-	GetGameVersion(ctx echo.Context, gameID GameIDInPath, params GetGameVersionParams) error
+	GetGameVersion(ctx *echo.Context, gameID GameIDInPath, params GetGameVersionParams) error
 	// ゲームのバージョンの作成
 	// (POST /games/{gameID}/versions)
-	PostGameVersion(ctx echo.Context, gameID GameIDInPath) error
+	PostGameVersion(ctx *echo.Context, gameID GameIDInPath) error
 	// ゲームの最新バージョンの取得
 	// (GET /games/{gameID}/versions/latest)
-	GetLatestGameVersion(ctx echo.Context, gameID GameIDInPath) error
+	GetLatestGameVersion(ctx *echo.Context, gameID GameIDInPath) error
 	// ゲームバージョンのフィードバック一覧取得
 	// (GET /games/{gameID}/versions/{gameVersionID}/feedbacks)
-	GetGameVersionFeedbacks(ctx echo.Context, gameID GameIDInPath, gameVersionID GameVersionIDInPath, params GetGameVersionFeedbacksParams) error
+	GetGameVersionFeedbacks(ctx *echo.Context, gameID GameIDInPath, gameVersionID GameVersionIDInPath, params GetGameVersionFeedbacksParams) error
 	// ゲーム動画一覧の取得
 	// (GET /games/{gameID}/videos)
-	GetGameVideos(ctx echo.Context, gameID GameIDInPath) error
+	GetGameVideos(ctx *echo.Context, gameID GameIDInPath) error
 	// ゲーム動画の作成
 	// (POST /games/{gameID}/videos)
-	PostGameVideo(ctx echo.Context, gameID GameIDInPath) error
+	PostGameVideo(ctx *echo.Context, gameID GameIDInPath) error
 	// ゲーム動画のバイナリの取得
 	// (GET /games/{gameID}/videos/{gameVideoID})
-	GetGameVideo(ctx echo.Context, gameID GameIDInPath, gameVideoID GameVideoIDInPath) error
+	GetGameVideo(ctx *echo.Context, gameID GameIDInPath, gameVideoID GameVideoIDInPath) error
 	// ゲーム動画のメタ情報の取得
 	// (GET /games/{gameID}/videos/{gameVideoID}/meta)
-	GetGameVideoMeta(ctx echo.Context, gameID GameIDInPath, gameVideoID GameVideoIDInPath) error
+	GetGameVideoMeta(ctx *echo.Context, gameID GameIDInPath, gameVideoID GameVideoIDInPath) error
 	// 全てのジャンルの取得
 	// (GET /genres)
-	GetGameGenres(ctx echo.Context) error
+	GetGameGenres(ctx *echo.Context) error
 	// ジャンルの削除
 	// (DELETE /genres/{gameGenreID})
-	DeleteGameGenre(ctx echo.Context, gameGenreID GameGenreIDInPath) error
+	DeleteGameGenre(ctx *echo.Context, gameGenreID GameGenreIDInPath) error
 	// ジャンル情報の変更
 	// (PATCH /genres/{gameGenreID})
-	PatchGameGenre(ctx echo.Context, gameGenreID GameGenreIDInPath) error
+	PatchGameGenre(ctx *echo.Context, gameGenreID GameGenreIDInPath) error
 	// traQのOAuth 2.0のコールバック
 	// (GET /oauth2/callback)
-	GetCallback(ctx echo.Context, params GetCallbackParams) error
+	GetCallback(ctx *echo.Context, params GetCallbackParams) error
 	// OAuth 2.0のCode Verifierなどのセッションへの設定とtraQへのリダイレクト
 	// (GET /oauth2/code)
-	GetCode(ctx echo.Context) error
+	GetCode(ctx *echo.Context) error
 	// traP Collectionの管理画面からのログアウト
 	// (POST /oauth2/logout)
-	PostLogout(ctx echo.Context) error
+	PostLogout(ctx *echo.Context) error
 	// 座席一覧の取得
 	// (GET /seats)
-	GetSeats(ctx echo.Context) error
+	GetSeats(ctx *echo.Context) error
 	// 席数の変更
 	// (POST /seats)
-	PostSeat(ctx echo.Context) error
+	PostSeat(ctx *echo.Context) error
 	// 席の変更
 	// (PATCH /seats/{seatID})
-	PatchSeatStatus(ctx echo.Context, seatID SeatIDInPath) error
+	PatchSeatStatus(ctx *echo.Context, seatID SeatIDInPath) error
 	// traPのメンバー一覧取得
 	// (GET /users)
-	GetUsers(ctx echo.Context, params GetUsersParams) error
+	GetUsers(ctx *echo.Context, params GetUsersParams) error
 	// ログイン中ユーザーの情報の取得
 	// (GET /users/me)
-	GetMe(ctx echo.Context) error
+	GetMe(ctx *echo.Context) error
 }
 
 // ServerInterfaceWrapper converts echo contexts to parameters.
@@ -1998,7 +1998,7 @@ type ServerInterfaceWrapper struct {
 }
 
 // GetAdmins converts echo context to params.
-func (w *ServerInterfaceWrapper) GetAdmins(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) GetAdmins(ctx *echo.Context) error {
 	var err error
 
 	ctx.Set(string(TrapMemberAuthScopes), []string{})
@@ -2009,7 +2009,7 @@ func (w *ServerInterfaceWrapper) GetAdmins(ctx echo.Context) error {
 }
 
 // PostAdmin converts echo context to params.
-func (w *ServerInterfaceWrapper) PostAdmin(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) PostAdmin(ctx *echo.Context) error {
 	var err error
 
 	ctx.Set(string(AdminAuthScopes), []string{})
@@ -2020,7 +2020,7 @@ func (w *ServerInterfaceWrapper) PostAdmin(ctx echo.Context) error {
 }
 
 // DeleteAdmin converts echo context to params.
-func (w *ServerInterfaceWrapper) DeleteAdmin(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) DeleteAdmin(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "userID" -------------
 	var userID UserIDInPath
@@ -2038,7 +2038,7 @@ func (w *ServerInterfaceWrapper) DeleteAdmin(ctx echo.Context) error {
 }
 
 // GetEditions converts echo context to params.
-func (w *ServerInterfaceWrapper) GetEditions(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) GetEditions(ctx *echo.Context) error {
 	var err error
 
 	ctx.Set(string(TrapMemberAuthScopes), []string{})
@@ -2049,7 +2049,7 @@ func (w *ServerInterfaceWrapper) GetEditions(ctx echo.Context) error {
 }
 
 // PostEdition converts echo context to params.
-func (w *ServerInterfaceWrapper) PostEdition(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) PostEdition(ctx *echo.Context) error {
 	var err error
 
 	ctx.Set(string(AdminAuthScopes), []string{})
@@ -2060,7 +2060,7 @@ func (w *ServerInterfaceWrapper) PostEdition(ctx echo.Context) error {
 }
 
 // PostEditionAuthorize converts echo context to params.
-func (w *ServerInterfaceWrapper) PostEditionAuthorize(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) PostEditionAuthorize(ctx *echo.Context) error {
 	var err error
 
 	// Invoke the callback with all the unmarshaled arguments
@@ -2069,7 +2069,7 @@ func (w *ServerInterfaceWrapper) PostEditionAuthorize(ctx echo.Context) error {
 }
 
 // GetEditionInfo converts echo context to params.
-func (w *ServerInterfaceWrapper) GetEditionInfo(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) GetEditionInfo(ctx *echo.Context) error {
 	var err error
 
 	ctx.Set(string(EditionAuthScopes), []string{})
@@ -2080,7 +2080,7 @@ func (w *ServerInterfaceWrapper) GetEditionInfo(ctx echo.Context) error {
 }
 
 // DeleteEdition converts echo context to params.
-func (w *ServerInterfaceWrapper) DeleteEdition(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) DeleteEdition(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "editionID" -------------
 	var editionID EditionIDInPath
@@ -2098,7 +2098,7 @@ func (w *ServerInterfaceWrapper) DeleteEdition(ctx echo.Context) error {
 }
 
 // GetEdition converts echo context to params.
-func (w *ServerInterfaceWrapper) GetEdition(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) GetEdition(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "editionID" -------------
 	var editionID EditionIDInPath
@@ -2116,7 +2116,7 @@ func (w *ServerInterfaceWrapper) GetEdition(ctx echo.Context) error {
 }
 
 // PatchEdition converts echo context to params.
-func (w *ServerInterfaceWrapper) PatchEdition(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) PatchEdition(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "editionID" -------------
 	var editionID EditionIDInPath
@@ -2134,7 +2134,7 @@ func (w *ServerInterfaceWrapper) PatchEdition(ctx echo.Context) error {
 }
 
 // GetEditionGames converts echo context to params.
-func (w *ServerInterfaceWrapper) GetEditionGames(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) GetEditionGames(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "editionID" -------------
 	var editionID EditionIDInPath
@@ -2154,7 +2154,7 @@ func (w *ServerInterfaceWrapper) GetEditionGames(ctx echo.Context) error {
 }
 
 // PatchEditionGame converts echo context to params.
-func (w *ServerInterfaceWrapper) PatchEditionGame(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) PatchEditionGame(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "editionID" -------------
 	var editionID EditionIDInPath
@@ -2172,7 +2172,7 @@ func (w *ServerInterfaceWrapper) PatchEditionGame(ctx echo.Context) error {
 }
 
 // PostGamePlayLogStart converts echo context to params.
-func (w *ServerInterfaceWrapper) PostGamePlayLogStart(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) PostGamePlayLogStart(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "editionID" -------------
 	var editionID EditionIDInPath
@@ -2198,7 +2198,7 @@ func (w *ServerInterfaceWrapper) PostGamePlayLogStart(ctx echo.Context) error {
 }
 
 // DeleteGamePlayLog converts echo context to params.
-func (w *ServerInterfaceWrapper) DeleteGamePlayLog(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) DeleteGamePlayLog(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "editionID" -------------
 	var editionID EditionIDInPath
@@ -2232,7 +2232,7 @@ func (w *ServerInterfaceWrapper) DeleteGamePlayLog(ctx echo.Context) error {
 }
 
 // PatchGamePlayLogEnd converts echo context to params.
-func (w *ServerInterfaceWrapper) PatchGamePlayLogEnd(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) PatchGamePlayLogEnd(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "editionID" -------------
 	var editionID EditionIDInPath
@@ -2266,7 +2266,7 @@ func (w *ServerInterfaceWrapper) PatchGamePlayLogEnd(ctx echo.Context) error {
 }
 
 // GetProductKeys converts echo context to params.
-func (w *ServerInterfaceWrapper) GetProductKeys(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) GetProductKeys(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "editionID" -------------
 	var editionID EditionIDInPath
@@ -2293,7 +2293,7 @@ func (w *ServerInterfaceWrapper) GetProductKeys(ctx echo.Context) error {
 }
 
 // PostProductKey converts echo context to params.
-func (w *ServerInterfaceWrapper) PostProductKey(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) PostProductKey(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "editionID" -------------
 	var editionID EditionIDInPath
@@ -2320,7 +2320,7 @@ func (w *ServerInterfaceWrapper) PostProductKey(ctx echo.Context) error {
 }
 
 // PostActivateProductKey converts echo context to params.
-func (w *ServerInterfaceWrapper) PostActivateProductKey(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) PostActivateProductKey(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "editionID" -------------
 	var editionID EditionIDInPath
@@ -2346,7 +2346,7 @@ func (w *ServerInterfaceWrapper) PostActivateProductKey(ctx echo.Context) error 
 }
 
 // PostRevokeProductKey converts echo context to params.
-func (w *ServerInterfaceWrapper) PostRevokeProductKey(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) PostRevokeProductKey(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "editionID" -------------
 	var editionID EditionIDInPath
@@ -2372,7 +2372,7 @@ func (w *ServerInterfaceWrapper) PostRevokeProductKey(ctx echo.Context) error {
 }
 
 // GetEditionPlayStats converts echo context to params.
-func (w *ServerInterfaceWrapper) GetEditionPlayStats(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) GetEditionPlayStats(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "editionID" -------------
 	var editionID EditionIDInPath
@@ -2406,7 +2406,7 @@ func (w *ServerInterfaceWrapper) GetEditionPlayStats(ctx echo.Context) error {
 }
 
 // GetGames converts echo context to params.
-func (w *ServerInterfaceWrapper) GetGames(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) GetGames(ctx *echo.Context) error {
 	var err error
 
 	// Parameter object where we will unmarshal all parameters from the context
@@ -2459,7 +2459,7 @@ func (w *ServerInterfaceWrapper) GetGames(ctx echo.Context) error {
 }
 
 // PostGame converts echo context to params.
-func (w *ServerInterfaceWrapper) PostGame(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) PostGame(ctx *echo.Context) error {
 	var err error
 
 	ctx.Set(string(TrapMemberAuthScopes), []string{})
@@ -2470,7 +2470,7 @@ func (w *ServerInterfaceWrapper) PostGame(ctx echo.Context) error {
 }
 
 // DeleteGame converts echo context to params.
-func (w *ServerInterfaceWrapper) DeleteGame(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) DeleteGame(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "gameID" -------------
 	var gameID GameIDInPath
@@ -2488,7 +2488,7 @@ func (w *ServerInterfaceWrapper) DeleteGame(ctx echo.Context) error {
 }
 
 // GetGame converts echo context to params.
-func (w *ServerInterfaceWrapper) GetGame(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) GetGame(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "gameID" -------------
 	var gameID GameIDInPath
@@ -2506,7 +2506,7 @@ func (w *ServerInterfaceWrapper) GetGame(ctx echo.Context) error {
 }
 
 // PatchGame converts echo context to params.
-func (w *ServerInterfaceWrapper) PatchGame(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) PatchGame(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "gameID" -------------
 	var gameID GameIDInPath
@@ -2524,7 +2524,7 @@ func (w *ServerInterfaceWrapper) PatchGame(ctx echo.Context) error {
 }
 
 // GetGameCreators converts echo context to params.
-func (w *ServerInterfaceWrapper) GetGameCreators(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) GetGameCreators(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "gameID" -------------
 	var gameID GameIDInPath
@@ -2542,7 +2542,7 @@ func (w *ServerInterfaceWrapper) GetGameCreators(ctx echo.Context) error {
 }
 
 // PostGameCreator converts echo context to params.
-func (w *ServerInterfaceWrapper) PostGameCreator(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) PostGameCreator(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "gameID" -------------
 	var gameID GameIDInPath
@@ -2560,7 +2560,7 @@ func (w *ServerInterfaceWrapper) PostGameCreator(ctx echo.Context) error {
 }
 
 // PostGameCreatorCustomJob converts echo context to params.
-func (w *ServerInterfaceWrapper) PostGameCreatorCustomJob(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) PostGameCreatorCustomJob(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "gameID" -------------
 	var gameID GameIDInPath
@@ -2578,7 +2578,7 @@ func (w *ServerInterfaceWrapper) PostGameCreatorCustomJob(ctx echo.Context) erro
 }
 
 // GetGameCreatorJobs converts echo context to params.
-func (w *ServerInterfaceWrapper) GetGameCreatorJobs(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) GetGameCreatorJobs(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "gameID" -------------
 	var gameID GameIDInPath
@@ -2596,7 +2596,7 @@ func (w *ServerInterfaceWrapper) GetGameCreatorJobs(ctx echo.Context) error {
 }
 
 // DeleteGameCreator converts echo context to params.
-func (w *ServerInterfaceWrapper) DeleteGameCreator(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) DeleteGameCreator(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "gameID" -------------
 	var gameID GameIDInPath
@@ -2622,7 +2622,7 @@ func (w *ServerInterfaceWrapper) DeleteGameCreator(ctx echo.Context) error {
 }
 
 // PutGameCreatorJobs converts echo context to params.
-func (w *ServerInterfaceWrapper) PutGameCreatorJobs(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) PutGameCreatorJobs(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "gameID" -------------
 	var gameID GameIDInPath
@@ -2648,7 +2648,7 @@ func (w *ServerInterfaceWrapper) PutGameCreatorJobs(ctx echo.Context) error {
 }
 
 // GetFeedbackConfig converts echo context to params.
-func (w *ServerInterfaceWrapper) GetFeedbackConfig(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) GetFeedbackConfig(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "gameID" -------------
 	var gameID GameIDInPath
@@ -2668,7 +2668,7 @@ func (w *ServerInterfaceWrapper) GetFeedbackConfig(ctx echo.Context) error {
 }
 
 // PatchFeedbackConfig converts echo context to params.
-func (w *ServerInterfaceWrapper) PatchFeedbackConfig(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) PatchFeedbackConfig(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "gameID" -------------
 	var gameID GameIDInPath
@@ -2686,7 +2686,7 @@ func (w *ServerInterfaceWrapper) PatchFeedbackConfig(ctx echo.Context) error {
 }
 
 // GetFeedbackQuestions converts echo context to params.
-func (w *ServerInterfaceWrapper) GetFeedbackQuestions(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) GetFeedbackQuestions(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "gameID" -------------
 	var gameID GameIDInPath
@@ -2706,7 +2706,7 @@ func (w *ServerInterfaceWrapper) GetFeedbackQuestions(ctx echo.Context) error {
 }
 
 // PutFeedbackQuestions converts echo context to params.
-func (w *ServerInterfaceWrapper) PutFeedbackQuestions(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) PutFeedbackQuestions(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "gameID" -------------
 	var gameID GameIDInPath
@@ -2724,7 +2724,7 @@ func (w *ServerInterfaceWrapper) PutFeedbackQuestions(ctx echo.Context) error {
 }
 
 // GetGameFeedbacks converts echo context to params.
-func (w *ServerInterfaceWrapper) GetGameFeedbacks(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) GetGameFeedbacks(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "gameID" -------------
 	var gameID GameIDInPath
@@ -2758,7 +2758,7 @@ func (w *ServerInterfaceWrapper) GetGameFeedbacks(ctx echo.Context) error {
 }
 
 // PostGameFeedback converts echo context to params.
-func (w *ServerInterfaceWrapper) PostGameFeedback(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) PostGameFeedback(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "gameID" -------------
 	var gameID GameIDInPath
@@ -2776,7 +2776,7 @@ func (w *ServerInterfaceWrapper) PostGameFeedback(ctx echo.Context) error {
 }
 
 // GetGameFiles converts echo context to params.
-func (w *ServerInterfaceWrapper) GetGameFiles(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) GetGameFiles(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "gameID" -------------
 	var gameID GameIDInPath
@@ -2794,7 +2794,7 @@ func (w *ServerInterfaceWrapper) GetGameFiles(ctx echo.Context) error {
 }
 
 // PostGameFile converts echo context to params.
-func (w *ServerInterfaceWrapper) PostGameFile(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) PostGameFile(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "gameID" -------------
 	var gameID GameIDInPath
@@ -2812,7 +2812,7 @@ func (w *ServerInterfaceWrapper) PostGameFile(ctx echo.Context) error {
 }
 
 // GetGameFile converts echo context to params.
-func (w *ServerInterfaceWrapper) GetGameFile(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) GetGameFile(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "gameID" -------------
 	var gameID GameIDInPath
@@ -2840,7 +2840,7 @@ func (w *ServerInterfaceWrapper) GetGameFile(ctx echo.Context) error {
 }
 
 // GetGameFileMeta converts echo context to params.
-func (w *ServerInterfaceWrapper) GetGameFileMeta(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) GetGameFileMeta(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "gameID" -------------
 	var gameID GameIDInPath
@@ -2868,7 +2868,7 @@ func (w *ServerInterfaceWrapper) GetGameFileMeta(ctx echo.Context) error {
 }
 
 // PutGameGenres converts echo context to params.
-func (w *ServerInterfaceWrapper) PutGameGenres(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) PutGameGenres(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "gameID" -------------
 	var gameID GameIDInPath
@@ -2886,7 +2886,7 @@ func (w *ServerInterfaceWrapper) PutGameGenres(ctx echo.Context) error {
 }
 
 // GetGameImages converts echo context to params.
-func (w *ServerInterfaceWrapper) GetGameImages(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) GetGameImages(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "gameID" -------------
 	var gameID GameIDInPath
@@ -2904,7 +2904,7 @@ func (w *ServerInterfaceWrapper) GetGameImages(ctx echo.Context) error {
 }
 
 // PostGameImage converts echo context to params.
-func (w *ServerInterfaceWrapper) PostGameImage(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) PostGameImage(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "gameID" -------------
 	var gameID GameIDInPath
@@ -2922,7 +2922,7 @@ func (w *ServerInterfaceWrapper) PostGameImage(ctx echo.Context) error {
 }
 
 // GetGameImage converts echo context to params.
-func (w *ServerInterfaceWrapper) GetGameImage(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) GetGameImage(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "gameID" -------------
 	var gameID GameIDInPath
@@ -2950,7 +2950,7 @@ func (w *ServerInterfaceWrapper) GetGameImage(ctx echo.Context) error {
 }
 
 // GetGameImageMeta converts echo context to params.
-func (w *ServerInterfaceWrapper) GetGameImageMeta(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) GetGameImageMeta(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "gameID" -------------
 	var gameID GameIDInPath
@@ -2978,7 +2978,7 @@ func (w *ServerInterfaceWrapper) GetGameImageMeta(ctx echo.Context) error {
 }
 
 // GetGamePlayStats converts echo context to params.
-func (w *ServerInterfaceWrapper) GetGamePlayStats(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) GetGamePlayStats(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "gameID" -------------
 	var gameID GameIDInPath
@@ -3019,7 +3019,7 @@ func (w *ServerInterfaceWrapper) GetGamePlayStats(ctx echo.Context) error {
 }
 
 // PatchGameRole converts echo context to params.
-func (w *ServerInterfaceWrapper) PatchGameRole(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) PatchGameRole(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "gameID" -------------
 	var gameID GameIDInPath
@@ -3037,7 +3037,7 @@ func (w *ServerInterfaceWrapper) PatchGameRole(ctx echo.Context) error {
 }
 
 // DeleteGameRole converts echo context to params.
-func (w *ServerInterfaceWrapper) DeleteGameRole(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) DeleteGameRole(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "gameID" -------------
 	var gameID GameIDInPath
@@ -3063,7 +3063,7 @@ func (w *ServerInterfaceWrapper) DeleteGameRole(ctx echo.Context) error {
 }
 
 // GetGameVersion converts echo context to params.
-func (w *ServerInterfaceWrapper) GetGameVersion(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) GetGameVersion(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "gameID" -------------
 	var gameID GameIDInPath
@@ -3097,7 +3097,7 @@ func (w *ServerInterfaceWrapper) GetGameVersion(ctx echo.Context) error {
 }
 
 // PostGameVersion converts echo context to params.
-func (w *ServerInterfaceWrapper) PostGameVersion(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) PostGameVersion(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "gameID" -------------
 	var gameID GameIDInPath
@@ -3115,7 +3115,7 @@ func (w *ServerInterfaceWrapper) PostGameVersion(ctx echo.Context) error {
 }
 
 // GetLatestGameVersion converts echo context to params.
-func (w *ServerInterfaceWrapper) GetLatestGameVersion(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) GetLatestGameVersion(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "gameID" -------------
 	var gameID GameIDInPath
@@ -3133,7 +3133,7 @@ func (w *ServerInterfaceWrapper) GetLatestGameVersion(ctx echo.Context) error {
 }
 
 // GetGameVersionFeedbacks converts echo context to params.
-func (w *ServerInterfaceWrapper) GetGameVersionFeedbacks(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) GetGameVersionFeedbacks(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "gameID" -------------
 	var gameID GameIDInPath
@@ -3175,7 +3175,7 @@ func (w *ServerInterfaceWrapper) GetGameVersionFeedbacks(ctx echo.Context) error
 }
 
 // GetGameVideos converts echo context to params.
-func (w *ServerInterfaceWrapper) GetGameVideos(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) GetGameVideos(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "gameID" -------------
 	var gameID GameIDInPath
@@ -3193,7 +3193,7 @@ func (w *ServerInterfaceWrapper) GetGameVideos(ctx echo.Context) error {
 }
 
 // PostGameVideo converts echo context to params.
-func (w *ServerInterfaceWrapper) PostGameVideo(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) PostGameVideo(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "gameID" -------------
 	var gameID GameIDInPath
@@ -3211,7 +3211,7 @@ func (w *ServerInterfaceWrapper) PostGameVideo(ctx echo.Context) error {
 }
 
 // GetGameVideo converts echo context to params.
-func (w *ServerInterfaceWrapper) GetGameVideo(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) GetGameVideo(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "gameID" -------------
 	var gameID GameIDInPath
@@ -3239,7 +3239,7 @@ func (w *ServerInterfaceWrapper) GetGameVideo(ctx echo.Context) error {
 }
 
 // GetGameVideoMeta converts echo context to params.
-func (w *ServerInterfaceWrapper) GetGameVideoMeta(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) GetGameVideoMeta(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "gameID" -------------
 	var gameID GameIDInPath
@@ -3267,7 +3267,7 @@ func (w *ServerInterfaceWrapper) GetGameVideoMeta(ctx echo.Context) error {
 }
 
 // GetGameGenres converts echo context to params.
-func (w *ServerInterfaceWrapper) GetGameGenres(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) GetGameGenres(ctx *echo.Context) error {
 	var err error
 
 	// Invoke the callback with all the unmarshaled arguments
@@ -3276,7 +3276,7 @@ func (w *ServerInterfaceWrapper) GetGameGenres(ctx echo.Context) error {
 }
 
 // DeleteGameGenre converts echo context to params.
-func (w *ServerInterfaceWrapper) DeleteGameGenre(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) DeleteGameGenre(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "gameGenreID" -------------
 	var gameGenreID GameGenreIDInPath
@@ -3294,7 +3294,7 @@ func (w *ServerInterfaceWrapper) DeleteGameGenre(ctx echo.Context) error {
 }
 
 // PatchGameGenre converts echo context to params.
-func (w *ServerInterfaceWrapper) PatchGameGenre(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) PatchGameGenre(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "gameGenreID" -------------
 	var gameGenreID GameGenreIDInPath
@@ -3312,7 +3312,7 @@ func (w *ServerInterfaceWrapper) PatchGameGenre(ctx echo.Context) error {
 }
 
 // GetCallback converts echo context to params.
-func (w *ServerInterfaceWrapper) GetCallback(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) GetCallback(ctx *echo.Context) error {
 	var err error
 
 	// Parameter object where we will unmarshal all parameters from the context
@@ -3330,7 +3330,7 @@ func (w *ServerInterfaceWrapper) GetCallback(ctx echo.Context) error {
 }
 
 // GetCode converts echo context to params.
-func (w *ServerInterfaceWrapper) GetCode(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) GetCode(ctx *echo.Context) error {
 	var err error
 
 	// Invoke the callback with all the unmarshaled arguments
@@ -3339,7 +3339,7 @@ func (w *ServerInterfaceWrapper) GetCode(ctx echo.Context) error {
 }
 
 // PostLogout converts echo context to params.
-func (w *ServerInterfaceWrapper) PostLogout(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) PostLogout(ctx *echo.Context) error {
 	var err error
 
 	ctx.Set(string(TrapMemberAuthScopes), []string{})
@@ -3350,7 +3350,7 @@ func (w *ServerInterfaceWrapper) PostLogout(ctx echo.Context) error {
 }
 
 // GetSeats converts echo context to params.
-func (w *ServerInterfaceWrapper) GetSeats(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) GetSeats(ctx *echo.Context) error {
 	var err error
 
 	ctx.Set(string(TrapMemberAuthScopes), []string{})
@@ -3363,7 +3363,7 @@ func (w *ServerInterfaceWrapper) GetSeats(ctx echo.Context) error {
 }
 
 // PostSeat converts echo context to params.
-func (w *ServerInterfaceWrapper) PostSeat(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) PostSeat(ctx *echo.Context) error {
 	var err error
 
 	ctx.Set(string(TrapMemberAuthScopes), []string{})
@@ -3374,7 +3374,7 @@ func (w *ServerInterfaceWrapper) PostSeat(ctx echo.Context) error {
 }
 
 // PatchSeatStatus converts echo context to params.
-func (w *ServerInterfaceWrapper) PatchSeatStatus(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) PatchSeatStatus(ctx *echo.Context) error {
 	var err error
 	// ------------- Path parameter "seatID" -------------
 	var seatID SeatIDInPath
@@ -3394,7 +3394,7 @@ func (w *ServerInterfaceWrapper) PatchSeatStatus(ctx echo.Context) error {
 }
 
 // GetUsers converts echo context to params.
-func (w *ServerInterfaceWrapper) GetUsers(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) GetUsers(ctx *echo.Context) error {
 	var err error
 
 	ctx.Set(string(TrapMemberAuthScopes), []string{})
@@ -3421,7 +3421,7 @@ func (w *ServerInterfaceWrapper) GetUsers(ctx echo.Context) error {
 }
 
 // GetMe converts echo context to params.
-func (w *ServerInterfaceWrapper) GetMe(ctx echo.Context) error {
+func (w *ServerInterfaceWrapper) GetMe(ctx *echo.Context) error {
 	var err error
 
 	ctx.Set(string(TrapMemberAuthScopes), []string{})

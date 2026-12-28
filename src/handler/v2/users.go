@@ -6,7 +6,7 @@ import (
 	"strconv"
 
 	"github.com/google/uuid"
-	"github.com/labstack/echo/v4"
+	"github.com/labstack/echo/v5"
 	openapi "github.com/traPtitech/trap-collection-server/src/handler/v2/openapi"
 	"github.com/traPtitech/trap-collection-server/src/service"
 )
@@ -23,7 +23,7 @@ func NewUser(session *Session, oidcService service.OIDCV2) *User {
 	}
 }
 
-func (u *User) GetMe(c echo.Context) error {
+func (u *User) GetMe(c *echo.Context) error {
 	session, err := u.session.get(c)
 	if err != nil {
 		log.Printf("error: failed to get session: %v\n", err)
@@ -49,7 +49,7 @@ func (u *User) GetMe(c echo.Context) error {
 	})
 }
 
-func (u *User) GetUsers(c echo.Context, _ openapi.GetUsersParams) error {
+func (u *User) GetUsers(c *echo.Context, _ openapi.GetUsersParams) error {
 	session, err := u.session.get(c)
 	if err != nil {
 		log.Printf("error: failed to get session: %v\n", err)

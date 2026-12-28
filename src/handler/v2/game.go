@@ -7,7 +7,7 @@ import (
 	"net/http"
 
 	"github.com/google/uuid"
-	"github.com/labstack/echo/v4"
+	"github.com/labstack/echo/v5"
 	"github.com/traPtitech/trap-collection-server/src/domain"
 	"github.com/traPtitech/trap-collection-server/src/domain/values"
 	"github.com/traPtitech/trap-collection-server/src/handler/v2/openapi"
@@ -41,7 +41,7 @@ func convertGameVisibility(value values.GameVisibility) (openapi.GameVisibility,
 
 // ゲーム一覧の取得
 // (GET /games)
-func (g *Game) GetGames(ctx echo.Context, params openapi.GetGamesParams) error {
+func (g *Game) GetGames(ctx *echo.Context, params openapi.GetGamesParams) error {
 	session, err := g.session.get(ctx)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusUnauthorized, "no session")
@@ -154,7 +154,7 @@ func (g *Game) GetGames(ctx echo.Context, params openapi.GetGamesParams) error {
 
 // ゲームの追加
 // (POST /games)
-func (g *Game) PostGame(ctx echo.Context) error {
+func (g *Game) PostGame(ctx *echo.Context) error {
 	session, err := g.session.get(ctx)
 	if err != nil {
 		return echo.NewHTTPError(http.StatusUnauthorized, "no session")
@@ -314,7 +314,7 @@ func (g *Game) PostGame(ctx echo.Context) error {
 
 // ゲームの削除
 // (DELETE /games/{gameID})
-func (g *Game) DeleteGame(ctx echo.Context, gameID openapi.GameIDInPath) error {
+func (g *Game) DeleteGame(ctx *echo.Context, gameID openapi.GameIDInPath) error {
 	err := g.gameService.DeleteGame(ctx.Request().Context(), values.GameID(gameID))
 	if errors.Is(err, service.ErrNoGame) {
 		return echo.NewHTTPError(http.StatusNotFound, "game not found")
@@ -328,7 +328,7 @@ func (g *Game) DeleteGame(ctx echo.Context, gameID openapi.GameIDInPath) error {
 
 // ゲーム情報の取得
 // (GET /games/{gameID})
-func (g *Game) GetGame(ctx echo.Context, gameID openapi.GameIDInPath) error {
+func (g *Game) GetGame(ctx *echo.Context, gameID openapi.GameIDInPath) error {
 	session, err := g.session.get(ctx)
 	if err != nil {
 		log.Printf("error: failed to save session: %v\n", err)
@@ -390,7 +390,7 @@ func (g *Game) GetGame(ctx echo.Context, gameID openapi.GameIDInPath) error {
 
 // ゲームの情報の変更
 // (PATCH /games/{gameID})
-func (g *Game) PatchGame(ctx echo.Context, gameID openapi.GameIDInPath) error {
+func (g *Game) PatchGame(ctx *echo.Context, gameID openapi.GameIDInPath) error {
 	req := openapi.PatchGameJSONRequestBody{}
 	err := ctx.Bind(&req)
 	if err != nil {

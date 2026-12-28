@@ -11,7 +11,7 @@ import (
 
 	"github.com/getkin/kin-openapi/openapi3filter"
 	"github.com/google/uuid"
-	"github.com/labstack/echo/v4"
+	"github.com/labstack/echo/v5"
 	echomiddleware "github.com/oapi-codegen/echo-middleware"
 	"github.com/traPtitech/trap-collection-server/src/domain"
 	"github.com/traPtitech/trap-collection-server/src/domain/values"
@@ -199,7 +199,7 @@ func (checker *Checker) GameFileVisibilityChecker(ctx context.Context, ai *opena
 	return nil
 }
 
-func (*Checker) getGameID(ai *openapi3filter.AuthenticationInput, c echo.Context) (values.GameID, error) {
+func (*Checker) getGameID(ai *openapi3filter.AuthenticationInput, c *echo.Context) (values.GameID, error) {
 	strGameID, ok := ai.RequestValidationInput.PathParams["gameID"]
 	if !ok {
 		strGameID = c.Param("gameID")
@@ -214,7 +214,7 @@ func (*Checker) getGameID(ai *openapi3filter.AuthenticationInput, c echo.Context
 	return gameID, nil
 }
 
-func (checker *Checker) checkTrapMemberAuth(c echo.Context) (bool, string, error) {
+func (checker *Checker) checkTrapMemberAuth(c *echo.Context) (bool, string, error) {
 	session, err := checker.session.get(c)
 	if err != nil {
 		return false, "", fmt.Errorf("failed to get session: %w", err)
@@ -621,7 +621,7 @@ func (checker *Checker) EditionIDAuthChecker(ctx context.Context, ai *openapi3fi
 	return nil
 }
 
-func (checker *Checker) checkEditionAuth(c echo.Context, ai *openapi3filter.AuthenticationInput) (*domain.LauncherUser, *domain.Edition, bool, string, error) {
+func (checker *Checker) checkEditionAuth(c *echo.Context, ai *openapi3filter.AuthenticationInput) (*domain.LauncherUser, *domain.Edition, bool, string, error) {
 	accessToken, ok, message := checker.getAccessToken(ai)
 	if !ok {
 		return nil, nil, false, message, nil

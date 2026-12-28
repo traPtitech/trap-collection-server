@@ -16,7 +16,7 @@ import (
 	"go.uber.org/mock/gomock"
 
 	"github.com/google/uuid"
-	"github.com/labstack/echo/v4"
+	"github.com/labstack/echo/v5"
 	"github.com/stretchr/testify/assert"
 	"github.com/traPtitech/trap-collection-server/src/domain"
 	"github.com/traPtitech/trap-collection-server/src/domain/values"
@@ -370,7 +370,7 @@ func TestPostEdition(t *testing.T) {
 			mockEditionService := mock.NewMockEdition(ctrl)
 			edition := NewEdition(mockEditionService)
 
-			var c echo.Context
+			var c *echo.Context
 			var rec *httptest.ResponseRecorder
 			if testCase.invalidBody {
 				c, _, rec = setupTestRequest(t, http.MethodPost, "/api/v2/editions", withStringBody(t, "invalid"))

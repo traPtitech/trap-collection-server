@@ -8,7 +8,7 @@ import (
 	"net/url"
 
 	"github.com/google/uuid"
-	"github.com/labstack/echo/v4"
+	"github.com/labstack/echo/v5"
 	"github.com/traPtitech/trap-collection-server/pkg/option"
 	"github.com/traPtitech/trap-collection-server/src/domain/values"
 	"github.com/traPtitech/trap-collection-server/src/handler/v2/openapi"
@@ -27,7 +27,7 @@ func NewGameVersion(gameVersionService service.GameVersionV2) *GameVersion {
 
 // ゲームバージョン一覧の取得
 // (GET /games/{gameID}/versions)
-func (gameVersion *GameVersion) GetGameVersion(c echo.Context, gameID openapi.GameIDInPath, params openapi.GetGameVersionParams) error {
+func (gameVersion *GameVersion) GetGameVersion(c *echo.Context, gameID openapi.GameIDInPath, params openapi.GetGameVersionParams) error {
 	var limit uint
 	if params.Limit != nil {
 		limit = uint(*params.Limit)
@@ -114,7 +114,7 @@ func (gameVersion *GameVersion) GetGameVersion(c echo.Context, gameID openapi.Ga
 
 // ゲームのバージョンの作成
 // (POST /games/{gameID}/versions)
-func (gameVersion *GameVersion) PostGameVersion(c echo.Context, gameID openapi.GameIDInPath) error {
+func (gameVersion *GameVersion) PostGameVersion(c *echo.Context, gameID openapi.GameIDInPath) error {
 	var newGameVersion openapi.NewGameVersion
 	err := c.Bind(&newGameVersion)
 	if err != nil {
@@ -234,7 +234,7 @@ func (gameVersion *GameVersion) PostGameVersion(c echo.Context, gameID openapi.G
 
 // ゲームの最新バージョンの取得
 // (GET /games/{gameID}/versions/latest)
-func (gameVersion *GameVersion) GetLatestGameVersion(ctx echo.Context, gameID openapi.GameIDInPath) error {
+func (gameVersion *GameVersion) GetLatestGameVersion(ctx *echo.Context, gameID openapi.GameIDInPath) error {
 	gameVersionInfo, err := gameVersion.gameVersionService.GetLatestGameVersion(
 		ctx.Request().Context(),
 		values.NewGameIDFromUUID(gameID),
